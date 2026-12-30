@@ -280,7 +280,7 @@ class ReusableWorkflowTests(unittest.TestCase):
         self.assertIn("workflow_call:", workflow)
         self.assertIn("python3 -m unittest discover", workflow)
         self.assertIn('git submodule update --init -- "$STANDARD_PATH"', workflow)
-        self.assertIn("actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683", workflow)
+        self.assertIn("actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1", workflow)
         self.assertIn("exit 1", workflow)
 
 
