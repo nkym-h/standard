@@ -1,0 +1,158 @@
+name: CI
+
+on:
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check diff whitespace
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --check "$BASE_SHA...HEAD"
+
+      - name: Validate Markdown
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          files = [
+              path for path in Path(".").rglob("*")
+              if path.is_file()
+              and ".git" not in path.parts
+              and path.suffix.lower() in {".md", ".markdown"}
+          ]
+          if not files:
+              print("::notice::Markdown validation skipped; no Markdown files found.")
+              sys.exit(0)
+
+          errors = []
+          for path in files:
+              try:
+                  text = path.read_text(encoding="utf-8")
+              except UnicodeDecodeError as error:
+                  errors.append(f"{path}: not valid UTF-8 ({error})")
+                  continue
+              if not text.strip():
+                  errors.append(f"{path}: file is empty")
+                  continue
+
+              fence = None
+              for line_number, line in enumerate(text.splitlines(), start=1):
+                  match = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+                  if fence is None and match:
+                      marker = match.group(1)
+                      info = match.group(2)
+                      if marker.startswith("`") and "`" in info:
+                          errors.append(
+                              f"{path}:{line_number}: backtick in fenced-code info string"
+                          )
+                          break
+                      fence = (marker[0], len(marker))
+                  elif fence is not None:
+                      character, length = fence
+                      if re.match(
+                          rf"^ {{0,3}}{re.escape(character)}{{{length},}}[ \t]*$",
+                          line,
+                      ):
+                          fence = None
+              if fence is not None:
+                  errors.append(f"{path}: unclosed fenced code block")
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"Markdown basic validation passed for {len(files)} file(s).")
+          PY
+
+      - name: Validate YAML syntax
+        run: |
+          mapfile -d '' yaml_files < <(
+            find . -type f \( -iname '*.yml' -o -iname '*.yaml' \) \
+              -not -path './.git/*' -print0
+          )
+          if ((${#yaml_files[@]} == 0)); then
+            echo "::notice::YAML validation skipped; no YAML files found."
+            exit 0
+          fi
+          ruby - "${yaml_files[@]}" <<'RUBY'
+          require "yaml"
+
+          ARGV.each do |path|
+            begin
+              YAML.parse_file(path)
+              puts "YAML syntax valid: #{path}"
+            rescue Psych::Exception => error
+              warn "#{path}: YAML syntax error: #{error.message.lines.first.strip}"
+              exit 1
+            end
+          end
+          RUBY
+
+      - name: Validate AsciiDoc basics
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import sys
+
+          delimiters = {"----", "....", "====", "****", "____", "--", "++++", "////", "|==="}
+          files = [
+              path for path in Path(".").rglob("*")
+              if path.is_file()
+              and ".git" not in path.parts
+              and path.suffix.lower() in {".adoc", ".asciidoc"}
+          ]
+          if not files:
+              print("::notice::AsciiDoc validation skipped; no AsciiDoc files found.")
+              sys.exit(0)
+
+          errors = []
+          for path in files:
+              try:
+                  lines = path.read_text(encoding="utf-8").splitlines()
+              except UnicodeDecodeError as error:
+                  errors.append(f"{path}: not valid UTF-8 ({error})")
+                  continue
+              if not any(line.strip() for line in lines):
+                  errors.append(f"{path}: file is empty")
+                  continue
+
+              stack = []
+              for line_number, line in enumerate(lines, start=1):
+                  delimiter = line.strip()
+                  if delimiter not in delimiters:
+                      continue
+                  if stack and stack[-1][0] == delimiter:
+                      stack.pop()
+                  elif any(open_delimiter == delimiter for open_delimiter, _ in stack):
+                      errors.append(
+                          f"{path}:{line_number}: mismatched block delimiter {delimiter}"
+                      )
+                      break
+                  else:
+                      stack.append((delimiter, line_number))
+              if stack:
+                  delimiter, line_number = stack[-1]
+                  errors.append(
+                      f"{path}:{line_number}: unclosed block delimiter {delimiter}"
+                  )
+
+          if errors:
+              print("\n".join(errors), file=sys.stderr)
+              sys.exit(1)
+          print(f"AsciiDoc basic validation passed for {len(files)} file(s).")
+          PY
