@@ -1,0 +1,146 @@
+= standard 共通開発設定の適用手順
+:doctype: book
+:lang: ja
+
+== 目的
+
+このリポジトリを共通定義の正本とする。
+各プロジェクトは必要なGitHub側設定と最小限の呼び出し設定だけを持ち、テンプレートや共通Python検証ツールの同期元はstandardの固定コミットとする。
+この手順は対象プロジェクトへファイルを作成・変更するコマンドを示すが、リポジトリ所有者が差分を確認してから実行する。
+
+== 対象と共通定義
+
+[cols="1,2,2"]
+|===
+|機能 |共通定義（standard） |プロジェクト固有設定／GitHub側設定
+
+|GitHub Flow
+|`docs/development/github-flow.adoc`
+|例外承認者、ブランチ名の追加ルール、リリース運用
+
+|Issue・PRテンプレート
+|`.github/ISSUE_TEMPLATE/`、`.github/pull_request_template.md`
+|既存テンプレートとの統合、プロジェクト固有の受付項目
+
+|Reusable Workflow
+|`.github/workflows/standard-ci.yml`
+|呼び出しWorkflow、テスト・ビルド固有ジョブ、必須チェック名
+
+|Rulesets
+|`config/rulesets/github-free.json`、`config/rulesets/enterprise-cloud-emu.json`
+|利用プラン、承認数、Organization／Enterpriseポリシー、既存Rulesetとの整合
+
+|レビュー運用
+|`docs/development/github-flow.adoc`
+|レビュー担当者、CODEOWNERS、承認数、例外承認者
+
+|Python検証
+|`scripts/`、`tests/`
+|サブモジュール配置先、プロジェクト固有テスト・検証
+
+|AI開発指示
+|`.github/copilot-instructions.md`
+|`.github/instructions/*.instructions.md`、`AGENTS.md`などのプロジェクト指示
+|===
+
+GitHub Copilotの共通指示、Issue／PRテンプレートはサブモジュールから自動認識されないため、同期スクリプトを使う。
+Reusable WorkflowはGitHub Actionsから固定コミットSHAで直接呼び出す。
+RulesetsはGitHub REST APIで差分を確認し、明示的な適用操作を行う。
+
+== GitHub Flowとレビュー
+
+`github-flow.adoc`をチームの運用規約として適用する。
+標準のマージ方式はSquash Merge、必須CIは成功必須、マージ後は作業ブランチを削除する。
+
+GitHub Freeでは、個人開発向けRulesetの承認数を0とする。チームでは可能な場合に作成者以外の承認を取得する。
+Enterprise Cloud（EMU）プロファイルは承認数1を要求する。EMUのIdP、Organization／Enterpriseポリシー、Rulesetがより厳しい場合はそちらを優先する。
+
+GitHub FreeでPrivateリポジトリに対する保護設定の適用可否は契約・リポジトリ条件に依存する。設定が利用できない場合も運用上のPR、CI、レビュー記録を維持し、管理者と代替統制を確認する。
+Squash Merge、CI必須、承認数、ブランチ削除のいずれも、プランや管理者設定によって強制可能範囲が異なる。Free向け定義をEMUへ、またはEMU向け定義をFreeへ適用しない。
+
+== サブモジュール追加とテンプレート同期
+
+1. 対象リポジトリで作業ブランチを作り、standardの承認済みコミットSHAを確認する。
+2. standardがまだサブモジュールとして登録されていない場合は追加する。既存の登録がある場合は同じパスを再利用する。
++
+----
+git submodule add https://github.com/nkym-h/standard.git tools/standard
+git -C tools/standard checkout <STANDARD_COMMIT_SHA>
+git add .gitmodules tools/standard
+----
++
+すでに登録済みの場合は、`git submodule update --init <既存パス>`を使って初期化し、意図した固定SHAを確認する。たとえば`technicals`では既存の`standard`パスを再利用し、`standard-path: standard`を指定する。共通手順の例は`tools/standard`を使用する。
+3. 既存ファイルを確認するため、同期スクリプトをドライランする。
++
+----
+python3 tools/standard/scripts/sync_standard.py --target . --dry-run
+----
+4. 追加予定ファイルと差分を確認する。既存ファイルが異なる場合はスクリプトが競合を表示して適用を停止する。既存のプロジェクト固有内容を保ち、必要な箇所を人が統合してから再実行する。
+5. 競合がなく、追加内容を確認した場合に限り適用する。
++
+----
+python3 tools/standard/scripts/sync_standard.py --target . --apply
+----
+6. 明示承認を得たうえで既存ファイル全体を正本で置き換える場合にのみ、`--apply --overwrite`を指定する。通常の同期では使用しない。
+7. 以降の更新も、サブモジュールを特定SHAへ更新し、ドライラン、差分レビュー、適用の順で行う。
+
+`--apply`でも競合ファイルが1つでもあれば、競合しない新規ファイルを含めて何も書き込まない。
+同期対象は`config/standard-sync-manifest.json`に列挙した共通ファイルに限定される。
+
+== Reusable Workflowの追加
+
+対象プロジェクトのサブモジュール配置先に合わせ、`examples/project/.github/workflows/standard-ci.yml`を`.github/workflows/`へ配置する。
+`<STANDARD_COMMIT_SHA>`を承認済みのstandard完全コミットSHAに置き換える。可変タグやブランチ参照を使わない。
+
+呼び出しWorkflowは`contents: read`のみを許可する。Reusable Workflowはサブモジュールをcheckoutし、standardのPython単体テスト、プロジェクト直下のPython単体テスト、および`docs/`がある場合のローカルAsciiDoc参照検証を実行する。
+checkout後に入力で指定されたstandardサブモジュールだけを初期化し、他のPrivateサブモジュールを誤ってcheckoutしない。
+テスト失敗はWorkflowを失敗させる。ビルドや追加のプロジェクト検証は既存CIを維持したまま別ジョブとして定義する。
+
+Rulesetのstatus checkは`validate`として定義している。適用先で実際に生成される必須チェック名をGitHubのPR画面で確認し、異なる場合は管理者承認のもとでRuleset定義と呼び出しWorkflowを一致させる。
+
+== Rulesetsの差分確認と適用
+
+対象リポジトリでRulesetsを参照できるGitHub tokenを環境変数に渡す。`GH_TOKEN`または`GITHUB_TOKEN`を利用し、値をコマンドライン引数やログへ出さない。
+書き込み権限は適用時のみ必要とする。
+
+GitHub Free:
+
+----
+GH_TOKEN=<read-token> python3 tools/standard/scripts/configure_rulesets.py \
+  --repository <OWNER/REPOSITORY> --profile github-free --dry-run
+----
+
+Enterprise Cloud（EMU）:
+
+----
+GH_TOKEN=<read-token> python3 tools/standard/scripts/configure_rulesets.py \
+  --repository <OWNER/REPOSITORY> --profile enterprise-cloud-emu --dry-run
+----
+
+既定はドライランであり、GitHub設定を変更しない。
+不足しているRulesetを作成する場合は、既存設定との差分と必要権限を確認し、承認後に`--apply`を付ける。
+同名の既存Rulesetに差分がある場合、ツールは更新を拒否する。差分をレビューし、既存ルールへの影響と管理者承認を確認した場合に限り、`--apply --update-existing`を使う。
+別名の既存Rulesetは変更しない。既存Rulesetがあるリポジトリでは、重複適用を避けるため管理者が設定を先に確認する。
+
+standard自身には`main-protection` Rulesetが既に存在する。定義とGitHub上の設定が一致するかはドライランで確認できるが、この手順の実行者はGitHub上の設定を変更しない。
+
+== Python検証とAI指示
+
+ローカルで標準テストを実行する。
+
+----
+PYTHONPATH=tools/standard python3 -m unittest discover \
+  -s tools/standard/tests -p 'test_*.py'
+python3 tools/standard/scripts/check_local_doc_refs.py docs
+----
+
+`.github/copilot-instructions.md`を同期した後、プロジェクト固有のCopilot指示は`.github/instructions/*.instructions.md`へ分離する。
+既存の`.github/copilot-instructions.md`にプロジェクト固有内容がある場合は、同期ツールは上書きしない。共通指示と固有指示を人が統合し、どちらが正本かを明記する。
+
+== 適用検証対象
+
+`technicals`、`ai-dev-standard`、`web-standard`は読み取り専用の検証対象である。
+本リポジトリに適用用テンプレートとこの手順を用意する。これらの対象リポジトリへファイル変更、サブモジュール追加、Rulesets適用は行わない。
+
+対象リポジトリで適用を始める前に、所有者、既存`.github/`ファイル、CI、サブモジュール、Rulesets、GitHubプラン、EMUポリシーを個別に確認する。
+既存ファイルやGitHub設定は無条件に置換せず、適用差分と必須チェック名を対象リポジトリのPRでレビューする。

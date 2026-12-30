@@ -1,0 +1,64 @@
+name: Standard CI
+
+on:
+  workflow_call:
+    inputs:
+      standard-path:
+        description: Path to the standard Git submodule
+        required: false
+        type: string
+        default: tools/standard
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+
+      - name: Check diff whitespace
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: git diff --check "$BASE_SHA...HEAD"
+
+      - name: Initialize and validate standard submodule
+        env:
+          STANDARD_PATH: ${{ inputs.standard-path }}
+        run: |
+          git submodule update --init -- "$STANDARD_PATH"
+          if [ ! -f "$STANDARD_PATH/scripts/check_local_doc_refs.py" ] || [ ! -d "$STANDARD_PATH/tests" ]; then
+            echo "::error::The standard submodule is missing or incomplete at $STANDARD_PATH."
+            exit 1
+          fi
+
+      - name: Run standard Python unit tests
+        env:
+          STANDARD_PATH: ${{ inputs.standard-path }}
+        run: PYTHONPATH="$STANDARD_PATH" python3 -m unittest discover -s "$STANDARD_PATH/tests" -p 'test_*.py'
+
+      - name: Run project Python unit tests
+        run: |
+          if [ -d tests ] && find tests -maxdepth 1 -type f -name 'test_*.py' -print -quit | grep -q .; then
+            python3 -m unittest discover -s tests -p 'test_*.py'
+          else
+            echo "::notice::Project Python unit tests skipped; no tests/test_*.py files found."
+          fi
+
+      - name: Check local AsciiDoc references
+        env:
+          STANDARD_PATH: ${{ inputs.standard-path }}
+        run: |
+          if [ -d docs ]; then
+            python3 "$STANDARD_PATH/scripts/check_local_doc_refs.py" docs
+          else
+            echo "::notice::AsciiDoc reference check skipped; no docs/ directory found."
+          fi
