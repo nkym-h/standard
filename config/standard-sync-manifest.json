@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "source": ".github/ISSUE_TEMPLATE/bug.yml",
+      "destination": ".github/ISSUE_TEMPLATE/bug.yml"
+    },
+    {
+      "source": ".github/ISSUE_TEMPLATE/config.yml",
+      "destination": ".github/ISSUE_TEMPLATE/config.yml"
+    },
+    {
+      "source": ".github/ISSUE_TEMPLATE/feature.yml",
+      "destination": ".github/ISSUE_TEMPLATE/feature.yml"
+    },
+    {
+      "source": ".github/ISSUE_TEMPLATE/task.yml",
+      "destination": ".github/ISSUE_TEMPLATE/task.yml"
+    },
+    {
+      "source": ".github/pull_request_template.md",
+      "destination": ".github/pull_request_template.md"
+    },
+    {
+      "source": ".github/copilot-instructions.md",
+      "destination": ".github/copilot-instructions.md"
+    }
+  ]
+}
