@@ -1,0 +1,22 @@
+= 変更規模分析 Phase 3：既存資産・追加形式
+:lang: ja
+
+== 目的
+
+既存のlanguage_metricsに追加言語・形式の構造変更を統合する。
+
+== 対象
+
+* C/C++、PHP、Shell/Bash：Tree-sitter
+* Perl、PowerShell：定義名の抽出
+* Markdown、AsciiDoc：見出しの抽出
+* TOML：tomllib
+* HCL：python-hcl2
+
+== 制約
+
+* 解析対象のコードは実行しない。
+* Perl・PowerShellは完全な構文解析ではない。
+* Markdown・AsciiDocは見出し構造を対象とする。
+* Tree-sitter解析は構造要素の追加・削除を計測する。
+* JSONスキーマv2と既存の集計・ダッシュボードを維持する。

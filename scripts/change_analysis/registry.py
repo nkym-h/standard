@@ -1,7 +1,37 @@
 from pathlib import Path
 from . import html_parser, css_parser, javascript_parser, typescript_parser, json_parser, yaml_parser, delimited_parser, sql_parser
 
+import tree_sitter_c
+import tree_sitter_cpp
+import tree_sitter_php
+import tree_sitter_bash
+from .tree_sitter_parser import analyze as analyze_tree_sitter
+
+from .text_structure_parser import analyze as analyze_text_structure
+from .config_parser import analyze as analyze_config
+
 PARSERS = {
+    ".pl": ("perl", lambda b,a: analyze_text_structure(b,a,"perl")),
+    ".pm": ("perl", lambda b,a: analyze_text_structure(b,a,"perl")),
+    ".ps1": ("powershell", lambda b,a: analyze_text_structure(b,a,"powershell")),
+    ".psm1": ("powershell", lambda b,a: analyze_text_structure(b,a,"powershell")),
+    ".md": ("markdown", lambda b,a: analyze_text_structure(b,a,"markdown")),
+    ".markdown": ("markdown", lambda b,a: analyze_text_structure(b,a,"markdown")),
+    ".adoc": ("asciidoc", lambda b,a: analyze_text_structure(b,a,"asciidoc")),
+    ".asciidoc": ("asciidoc", lambda b,a: analyze_text_structure(b,a,"asciidoc")),
+    ".toml": ("toml", lambda b,a: analyze_config(b,a,"toml")),
+    ".tf": ("hcl", lambda b,a: analyze_config(b,a,"hcl")),
+    ".hcl": ("hcl", lambda b,a: analyze_config(b,a,"hcl")),
+
+    ".c": ("c", lambda b,a: analyze_tree_sitter(b,a,tree_sitter_c.language())),
+    ".h": ("c", lambda b,a: analyze_tree_sitter(b,a,tree_sitter_c.language())),
+    ".cpp": ("cpp", lambda b,a: analyze_tree_sitter(b,a,tree_sitter_cpp.language())),
+    ".cc": ("cpp", lambda b,a: analyze_tree_sitter(b,a,tree_sitter_cpp.language())),
+    ".hpp": ("cpp", lambda b,a: analyze_tree_sitter(b,a,tree_sitter_cpp.language())),
+    ".php": ("php", lambda b,a: analyze_tree_sitter(b,a,tree_sitter_php.language_php())),
+    ".sh": ("shell", lambda b,a: analyze_tree_sitter(b,a,tree_sitter_bash.language())),
+    ".bash": ("shell", lambda b,a: analyze_tree_sitter(b,a,tree_sitter_bash.language())),
+
     ".html": ("html", html_parser.analyze),
     ".htm": ("html", html_parser.analyze),
     ".css": ("css", css_parser.analyze),
