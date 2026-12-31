@@ -59,13 +59,19 @@ jobs:
             --write \
             --data-dir "$DATA_DIR"
 
+      - name: Generate change analysis dashboard
+        env:
+          DATA_DIR: ${{ steps.data.outputs.data_dir }}
+        run: |
+          python3 scripts/generate_change_dashboard.py "$DATA_DIR/change-analysis.json" "$DATA_DIR"
+
       - name: Commit and push analysis data
         env:
           DATA_DIR: ${{ steps.data.outputs.data_dir }}
         shell: bash
         run: |
           set -euo pipefail
-          git -C "$DATA_DIR" add -- change-analysis.json
+          git -C "$DATA_DIR" add -- change-analysis.json report.json dashboard.html
           if git -C "$DATA_DIR" diff --cached --quiet; then
             echo "Analysis data is already current."
             exit 0
