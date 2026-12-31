@@ -1,22 +1,29 @@
 {
   "aggregate": {
-    "additions": 998,
+    "additions": 1163,
     "ast_changes": {
       "classes": {
-        "added": 1,
+        "added": 2,
         "modified": 0,
         "removed": 0
       },
       "functions": {
-        "added": 28,
+        "added": 33,
         "modified": 0,
         "removed": 0
       }
     },
     "basis": "push",
     "deletions": 0,
-    "files_changed": 5,
+    "files_changed": 12,
     "language_metrics": {
+      "asciidoc": {
+        "added": 4,
+        "diagnostics": [],
+        "files_analyzed": 1,
+        "modified": 0,
+        "removed": 0
+      },
       "yaml": {
         "added": 1,
         "diagnostics": [],
@@ -26,17 +33,17 @@
       }
     },
     "pull_request_event_count": 2,
-    "push_event_count": 2,
+    "push_event_count": 3,
     "python_ast": {
-      "ast_nodes": 5012,
-      "classes": 1,
-      "decision_points": 98,
-      "files_analyzed": 2,
-      "functions": 28,
-      "imports": 20,
+      "ast_nodes": 6161,
+      "classes": 2,
+      "decision_points": 108,
+      "files_analyzed": 7,
+      "functions": 36,
+      "imports": 38,
       "syntax_errors": 0
     },
-    "python_files_changed": 2
+    "python_files_changed": 7
   },
   "records": {
     "pull_request:ac8c93126c42966f033a8db777d64542b54b0ec87e32662ef9f9a8b27c63a524": {
@@ -602,6 +609,172 @@
       },
       "ref": "refs/heads/main",
       "repository": "nkym-h/standard"
+    },
+    "push:d514a29917d9ddafc424c13d695d09ce8f6e249fc9b681116809cd777b4a8e27": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 1,
+          "added_names": [
+            "LegacyLanguageTests"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 5,
+          "added_names": [
+            "LegacyLanguageTests.test_supported_languages_detect_changes",
+            "analyze",
+            "analyze.elements",
+            "analyze.nodes",
+            "analyze.values"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597",
+      "change_assessment": {
+        "components": {
+          "git": 50,
+          "languages": 8,
+          "python_ast": 25
+        },
+        "insufficient_change_candidate": false,
+        "level": "large",
+        "score": 83,
+        "scoring_version": 1
+      },
+      "commit_timestamp": "2027-01-01T01:41:41+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 165,
+        "binary_files": 0,
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 22,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "docs/development/change-analysis-phase3-languages.adoc",
+            "renamed": false
+          },
+          {
+            "additions": 5,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "requirements-change-analysis.txt",
+            "renamed": false
+          },
+          {
+            "additions": 24,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/config_parser.py",
+            "renamed": false
+          },
+          {
+            "additions": 30,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/registry.py",
+            "renamed": false
+          },
+          {
+            "additions": 24,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/text_structure_parser.py",
+            "renamed": false
+          },
+          {
+            "additions": 30,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/tree_sitter_parser.py",
+            "renamed": false
+          },
+          {
+            "additions": 30,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_change_analysis_legacy_languages.py",
+            "renamed": false
+          }
+        ],
+        "files_changed": 7,
+        "python_files_changed": 5
+      },
+      "event_id": "push:d514a29917d9ddafc424c13d695d09ce8f6e249fc9b681116809cd777b4a8e27",
+      "event_type": "push",
+      "head_sha": "bb7f38f7f6291ac250fc17443b7852b300c1ef92",
+      "language_metrics": {
+        "asciidoc": {
+          "added": 4,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        }
+      },
+      "merge_commit_sha": null,
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 1149,
+        "changes": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "LegacyLanguageTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 5,
+            "added_names": [
+              "LegacyLanguageTests.test_supported_languages_detect_changes",
+              "analyze",
+              "analyze.elements",
+              "analyze.nodes",
+              "analyze.values"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 1,
+        "decision_points": 10,
+        "diagnostics": [],
+        "files_analyzed": 5,
+        "functions": 8,
+        "imports": 18,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597",
+        "comparison": "direct",
+        "head": "bb7f38f7f6291ac250fc17443b7852b300c1ef92"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard"
     }
   },
   "schema_version": 2,
@@ -619,6 +792,13 @@
       "event_id": "push:b05c39ae8295cc86662253f6d31039cbcb6bc62ee5e06e72be3a406e74925f95",
       "score": 5,
       "timestamp": "2026-12-31T18:12:05+09:00"
+    },
+    {
+      "additions": 165,
+      "deletions": 0,
+      "event_id": "push:d514a29917d9ddafc424c13d695d09ce8f6e249fc9b681116809cd777b4a8e27",
+      "score": 83,
+      "timestamp": "2027-01-01T01:41:41+09:00"
     }
   ]
 }

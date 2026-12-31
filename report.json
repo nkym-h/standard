@@ -5,6 +5,12 @@
       "additions": 998,
       "deletions": 0,
       "score_total": 80
+    },
+    "2027-01-01": {
+      "events": 1,
+      "additions": 165,
+      "deletions": 0,
+      "score_total": 83
     }
   },
   "monthly": {
@@ -13,13 +19,19 @@
       "additions": 998,
       "deletions": 0,
       "score_total": 80
+    },
+    "2027-01": {
+      "events": 1,
+      "additions": 165,
+      "deletions": 0,
+      "score_total": 83
     }
   },
   "score_distribution": {
     "none": 0,
     "small": 1,
     "medium": 0,
-    "large": 1,
+    "large": 2,
     "unknown": 0
   }
 }
