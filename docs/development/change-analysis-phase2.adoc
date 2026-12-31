@@ -1,0 +1,41 @@
+= 変更規模分析 Phase 2
+:lang: ja
+
+== 目的
+
+Phase 1のGit差分・Python AST解析を維持し、Web・データ形式の構造解析を追加する。
+
+== 対象形式
+
+* HTML: html.parser
+* CSS: tinycss2
+* JavaScript: Tree-sitter
+* TypeScript/TSX: Tree-sitter
+* JSON: json
+* YAML: PyYAML
+* CSV/TSV: csv
+* SQL: sqlglot
+
+== 解析指標
+
+* added: 追加された構造要素数
+* removed: 削除された構造要素数
+* modified: 同一位置・キーで値が変化した要素数
+* files_analyzed: 解析対象ファイル数
+* parse_errors: 解析に失敗したファイル数
+* diagnostics: 解析エラーの詳細
+
+== 保存形式
+
+既存のschema_version=1を維持し、language_metricsを追加する。
+PushとPRを別記録とし、集計にはPushのみを使用する。
+既存のPhase 1レコードにはlanguage_metricsが存在しない場合があるため、集計時は空として扱う。
+
+== 制約
+
+* JavaScript/TypeScriptのリテラル変更は追加・削除として計上する。
+* HTMLは開始タグと属性の比較であり、完全なDOM差分ではない。
+* CSV/TSVは行・列位置に基づく比較とする。
+* JSON配列はインデックス位置で比較する。
+* 構文エラーは診断に記録し、Git差分を保持する。
+* 解析対象のコードは実行しない。

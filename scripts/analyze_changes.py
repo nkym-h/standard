@@ -361,6 +361,32 @@ def _analyze_python_files(
     }
 
 
+
+def _analyze_languages(repository, base_sha, head_sha, files):
+    from scripts.change_analysis.registry import get_parser
+    results = {}
+    for changed_file in files:
+        path = changed_file["path"]
+        old_path = changed_file.get("old_path") or path
+        selected = get_parser(path) or get_parser(old_path)
+        if selected is None:
+            continue
+        language, parser = selected
+        before = None if set(base_sha) == {"0"} else _read_blob(repository, base_sha, old_path)
+        after = _read_blob(repository, head_sha, path)
+        try:
+            metrics = parser(before, after)
+        except (ValueError, UnicodeError, SyntaxError, __import__("yaml").YAMLError) as error:
+            metrics = {"added": 0, "removed": 0, "modified": 0, "diagnostics": [{"path": path, "message": str(error)}]}
+        summary = results.setdefault(language, {"files_analyzed": 0, "parse_errors": 0, "added": 0, "removed": 0, "modified": 0, "diagnostics": []})
+        summary["files_analyzed"] += 1
+        for key in ("added", "removed", "modified"):
+            summary[key] += metrics[key]
+        summary["diagnostics"].extend(metrics["diagnostics"])
+        summary["parse_errors"] += bool(metrics["diagnostics"])
+    return results
+
+
 def analyze_event(
     repository: Path, event_name: str, payload: dict[str, Any]
 ) -> dict[str, Any]:
@@ -401,7 +427,21 @@ def analyze_event(
         },
         "python_ast": python_ast,
         "ast_changes": python_ast["changes"],
+        "language_metrics": _analyze_languages(repository, _git(repository, "merge-base", details["base_sha"], details["head_sha"]).decode("ascii").strip() if details["comparison"] == "merge_base" else details["base_sha"], details["head_sha"], files),
     }
+
+
+
+def _aggregate_languages(push_records):
+    result = {}
+    for record in push_records:
+        for language, metrics in record.get("language_metrics", {}).items():
+            summary = result.setdefault(language, {"files_analyzed": 0, "added": 0, "removed": 0, "modified": 0, "diagnostics": []})
+            summary["files_analyzed"] += metrics.get("files_analyzed", 0)
+            for key in ("added", "removed", "modified"):
+                summary[key] += metrics.get(key, 0)
+            summary["diagnostics"].extend(metrics.get("diagnostics", []))
+    return result
 
 
 def _aggregate(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
@@ -419,6 +459,7 @@ def _aggregate(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
     )
     return {
         "basis": "push",
+        "language_metrics": _aggregate_languages(push_records),
         "push_event_count": len(push_records),
         "pull_request_event_count": sum(
             record.get("event_type") == "pull_request"
