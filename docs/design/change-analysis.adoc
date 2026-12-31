@@ -115,3 +115,27 @@ analysis-dataブランチ
 既存JSON形式との互換性を優先する。
 
 言語固有観測値やリポジトリ横断集計は、要件確定後に別途設計する。
+
+== GitHub Actions実行設計
+
+* CIはPull Requestを対象に実行する。
+* Change AnalysisはmainへのPushを対象に実行する。
+* analysis-dataブランチは初回実行時に自動作成する。
+* 解析データはJSON v3として保存する。
+* 同時実行はconcurrencyで制御する。
+* 変更がない場合はデータのコミットを省略する。
+
+== 共通開発基盤
+
+* Issue・Pull Requestテンプレート
+* Copilot共通指示
+* 再利用可能なstandard-ci.yml
+* Rulesetプロファイル
+* standard-sync-manifest.jsonによる共通ファイル同期
+
+== CLI設計
+
+* analyze_changes.py: GitHubイベントを解析し、--write指定時のみ保存する。
+* generate_change_dashboard.py: JSONからレポートとHTMLを生成する。
+* configure_rulesets.py: 既定はdry-run。--applyで作成、--update-existingで既存設定の更新を許可する。
+* sync_standard.py: 既定はdry-run。--applyで適用、--overwriteで差分のあるファイルを上書きする。
