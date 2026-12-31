@@ -1,0 +1,35 @@
+= 変更規模分析 Phase 3
+:lang: ja
+
+== 目的
+
+Phase 1・2の解析結果から、変更規模を定量評価する。
+
+== 評価方式
+
+* Git差分: min(50, 追加行数 + 削除行数 + 変更ファイル数 × 2)
+* Python AST: min(25, 関数・クラス変更数 × 5)
+* 言語別解析: min(25, 構造要素変更数 × 2)
+* 総合スコア: 各要素の合計（0〜100）
+
+== 評価レベル
+
+* none: 0
+* small: 1〜19
+* medium: 20〜59
+* large: 60〜100
+
+== 変更不足の参考警告
+
+0 < score < 20 の場合、insufficient_change_candidate=true とする。
+
+この警告は実装不足を断定しない。
+要求仕様や変更目的との比較は行わない。
+
+== 互換性
+
+* schema_version=1を維持する。
+* 既存のdiff、python_ast、ast_changes、language_metricsを変更しない。
+* change_assessmentをイベントレコードに追加する。
+* 既存のPhase 1・2レコードは変更しない。
+* PushとPRは従来どおり別レコードとして保存する。

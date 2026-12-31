@@ -410,7 +410,7 @@ def analyze_event(
     python_ast = _analyze_python_files(
         repository, details["base_sha"], details["head_sha"], files
     )
-    return {
+    record = {
         **details,
         "range": {
             "base": details["base_sha"],
@@ -429,6 +429,9 @@ def analyze_event(
         "ast_changes": python_ast["changes"],
         "language_metrics": _analyze_languages(repository, _git(repository, "merge-base", details["base_sha"], details["head_sha"]).decode("ascii").strip() if details["comparison"] == "merge_base" else details["base_sha"], details["head_sha"], files),
     }
+    from scripts.change_analysis.scoring import assess
+    record["change_assessment"] = assess(record)
+    return record
 
 
 
