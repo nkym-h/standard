@@ -109,3 +109,40 @@ GitHub Actionsの実行ログを確認する。
 解析対象外、過去データ、解析失敗を区別する。
 
 未観測値を0として扱わない。
+
+== 共通設定の同期
+
+[source,bash]
+----
+python3 scripts/sync_standard.py --target /path/to/project --dry-run
+python3 scripts/sync_standard.py --target /path/to/project --apply
+----
+
+既存の異なるファイルを上書きする場合のみ、--applyと--overwriteを併用する。
+
+== Ruleset設定
+
+[source,bash]
+----
+python3 scripts/configure_rulesets.py --repository OWNER/REPO --profile github-free --dry-run
+python3 scripts/configure_rulesets.py --repository OWNER/REPO --profile github-free --apply
+----
+
+GH_TOKENまたはGITHUB_TOKENが必要。既存Rulesetの変更には--applyと--update-existingを併用する。
+
+== 変更解析CLI
+
+[source,bash]
+----
+python3 scripts/analyze_changes.py --event-name push --event-file event.json --repo .
+python3 scripts/analyze_changes.py --event-name push --event-file event.json --repo . --write --data-dir /path/to/data
+----
+
+--writeなしでは標準出力のみ。--data-dirは--writeと組み合わせる。
+
+== ダッシュボード生成CLI
+
+[source,bash]
+----
+python3 scripts/generate_change_dashboard.py /path/to/change-analysis.json /path/to/output
+----
