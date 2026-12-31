@@ -1,0 +1,74 @@
+name: Change Analysis Phase 1
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    types:
+      - closed
+
+permissions:
+  contents: write
+
+concurrency:
+  group: change-analysis-${{ github.repository }}-analysis-data
+  cancel-in-progress: false
+
+jobs:
+  analyze:
+    if: github.event_name == 'push' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out source history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Prepare analysis-data branch worktree
+        id: data
+        shell: bash
+        run: |
+          set -euo pipefail
+          data_dir="$(mktemp -d "${RUNNER_TEMP}/change-analysis.XXXXXX")"
+          echo "data_dir=$data_dir" >> "$GITHUB_OUTPUT"
+
+          remote_ref="$(git ls-remote --heads origin refs/heads/analysis-data)"
+          if [ -n "$remote_ref" ]; then
+            git fetch --no-tags origin +refs/heads/analysis-data:refs/remotes/origin/analysis-data
+            git worktree add --detach "$data_dir" refs/remotes/origin/analysis-data
+            git -C "$data_dir" switch -c analysis-data
+          else
+            git worktree add --orphan -b analysis-data "$data_dir"
+          fi
+
+      - name: Analyze and upsert event data
+        env:
+          DATA_DIR: ${{ steps.data.outputs.data_dir }}
+        run: |
+          python3 scripts/analyze_changes.py \
+            --event-name "$GITHUB_EVENT_NAME" \
+            --event-file "$GITHUB_EVENT_PATH" \
+            --repo "$GITHUB_WORKSPACE" \
+            --write \
+            --data-dir "$DATA_DIR"
+
+      - name: Commit and push analysis data
+        env:
+          DATA_DIR: ${{ steps.data.outputs.data_dir }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git -C "$DATA_DIR" add -- change-analysis.json
+          if git -C "$DATA_DIR" diff --cached --quiet; then
+            echo "Analysis data is already current."
+            exit 0
+          fi
+
+          git -C "$DATA_DIR" config user.name "github-actions[bot]"
+          git -C "$DATA_DIR" config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C "$DATA_DIR" commit -m "chore: update change analysis data"
+          git -C "$DATA_DIR" push origin HEAD:refs/heads/analysis-data

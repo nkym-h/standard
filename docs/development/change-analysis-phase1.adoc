@@ -1,0 +1,47 @@
+= 変更規模分析 Phase 1
+:lang: ja
+
+== 概要
+
+`scripts/analyze_changes.py`はGitHubのPushイベントとマージ済みPull Requestイベントを個別のJSON記録にし、Git差分と変更されたPythonファイルのAST指標を出力する。
+Python側に追加依存はなく、Git CLIとPython標準ライブラリを使用する。
+
+== 記録と集計
+
+* Pushはイベントの`before`から`after`までの差分を記録する。新規ブランチのゼロSHAは空ツリーとして扱う。
+* Pull Requestは`closed`かつ`merged`の場合のみ記録する。`merge_commit_sha`があればbaseとSquash／Merge commitのツリーを比較し、なければ従来どおりbaseとheadのmerge-baseからheadまでを解析する。
+* イベントIDはイベント種別と安定したイベント識別情報から生成する。同じイベントの再実行は既存記録を置き換える。
+* PushとPull Requestは異なるIDを持つ別記録として保存する。
+* 集計値の基準はPush記録のみとする。Pull Request記録は保持し、件数を示すが、差分メトリクスを集計値へ加算しない。これにより、マージ済みPRとその後のmainへのPushを重複計上しない。
+* 各記録は`analysis_version`を持つ。現在のAST比較形式はversion 2。
+
+記録には変更ファイル数、追加・削除行数、バイナリファイル数、変更Pythonファイル数を含む。GitがRenameと判定したファイルは`old_path`、`path`、`renamed`で表す。
+AST指標はbase/head双方の変更Pythonファイルを解析し、修飾名で関数・クラスを対応付ける。追加、削除、変更の各数と修飾名を記録し、既存のhead側ASTノード、関数、クラス、import、分岐点の集計も保持する。
+削除されたPythonファイルはbase側だけ、追加されたファイルはhead側だけで解析する。構文エラーまたはUTF-8エラーは診断として記録し、Git差分集計は継続する。
+バイナリファイルの追加・削除行数は0として扱う。
+
+== 実行と書き込み
+
+通常実行は読み取り専用で、イベント記録JSONを標準出力へ出す。
+
+----
+python3 scripts/analyze_changes.py \
+  --event-name push \
+  --event-file event.json \
+  --repo .
+----
+
+保存は明示的な`--write`が必要である。保存先の`change-analysis.json`は一時ファイルから置換し、イベントIDをキーに冪等更新する。
+
+----
+python3 scripts/analyze_changes.py \
+  --event-name push \
+  --event-file event.json \
+  --repo . \
+  --write \
+  --data-dir /path/to/analysis-data-worktree
+----
+
+解析スクリプト自身はGit commitやPushを行わない。
+`.github/workflows/change-analysis.yml`はmainへのPushおよびマージ済みPRのcloseイベントで実行し、`analysis-data`ブランチの専用worktreeを準備する。解析・JSON upsertステップとGit commit・Pushステップは分離される。
+同一リポジトリのWorkflowはConcurrency groupで直列化し、保存内容に差分がある場合のみGit commit・Pushする。
