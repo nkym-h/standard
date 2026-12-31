@@ -32,7 +32,7 @@
         "removed": 0
       }
     },
-    "pull_request_event_count": 2,
+    "pull_request_event_count": 3,
     "push_event_count": 3,
     "python_ast": {
       "ast_nodes": 6161,
@@ -46,6 +46,173 @@
     "python_files_changed": 7
   },
   "records": {
+    "pull_request:0b030fb6502edd47354b08c91fb902ec91b11a8f85062ed1a34644a39d9a2faf": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 1,
+          "added_names": [
+            "LegacyLanguageTests"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 5,
+          "added_names": [
+            "LegacyLanguageTests.test_supported_languages_detect_changes",
+            "analyze",
+            "analyze.elements",
+            "analyze.nodes",
+            "analyze.values"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597",
+      "change_assessment": {
+        "components": {
+          "git": 50,
+          "languages": 8,
+          "python_ast": 25
+        },
+        "insufficient_change_candidate": false,
+        "level": "large",
+        "score": 83,
+        "scoring_version": 1
+      },
+      "commit_timestamp": "2027-01-01T01:41:41+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 165,
+        "binary_files": 0,
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 22,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "docs/development/change-analysis-phase3-languages.adoc",
+            "renamed": false
+          },
+          {
+            "additions": 5,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "requirements-change-analysis.txt",
+            "renamed": false
+          },
+          {
+            "additions": 24,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/config_parser.py",
+            "renamed": false
+          },
+          {
+            "additions": 30,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/registry.py",
+            "renamed": false
+          },
+          {
+            "additions": 24,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/text_structure_parser.py",
+            "renamed": false
+          },
+          {
+            "additions": 30,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/tree_sitter_parser.py",
+            "renamed": false
+          },
+          {
+            "additions": 30,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_change_analysis_legacy_languages.py",
+            "renamed": false
+          }
+        ],
+        "files_changed": 7,
+        "python_files_changed": 5
+      },
+      "event_id": "pull_request:0b030fb6502edd47354b08c91fb902ec91b11a8f85062ed1a34644a39d9a2faf",
+      "event_type": "pull_request",
+      "head_sha": "bb7f38f7f6291ac250fc17443b7852b300c1ef92",
+      "language_metrics": {
+        "asciidoc": {
+          "added": 4,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        }
+      },
+      "merge_commit_sha": "bb7f38f7f6291ac250fc17443b7852b300c1ef92",
+      "pull_request_head_sha": "5a00d121b1ae32e96f57502748420078f5693172",
+      "pull_request_number": 17,
+      "python_ast": {
+        "ast_nodes": 1149,
+        "changes": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "LegacyLanguageTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 5,
+            "added_names": [
+              "LegacyLanguageTests.test_supported_languages_detect_changes",
+              "analyze",
+              "analyze.elements",
+              "analyze.nodes",
+              "analyze.values"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 1,
+        "decision_points": 10,
+        "diagnostics": [],
+        "files_analyzed": 5,
+        "functions": 8,
+        "imports": 18,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597",
+        "comparison": "direct",
+        "head": "bb7f38f7f6291ac250fc17443b7852b300c1ef92"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard"
+    },
     "pull_request:ac8c93126c42966f033a8db777d64542b54b0ec87e32662ef9f9a8b27c63a524": {
       "analysis_version": 2,
       "ast_changes": {
