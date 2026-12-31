@@ -1,23 +1,23 @@
 {
   "daily": {
     "2026-12-31": {
-      "events": 1,
-      "additions": 997,
+      "events": 2,
+      "additions": 998,
       "deletions": 0,
-      "score_total": 75
+      "score_total": 80
     }
   },
   "monthly": {
     "2026-12": {
-      "events": 1,
-      "additions": 997,
+      "events": 2,
+      "additions": 998,
       "deletions": 0,
-      "score_total": 75
+      "score_total": 80
     }
   },
   "score_distribution": {
     "none": 0,
-    "small": 0,
+    "small": 1,
     "medium": 0,
     "large": 1,
     "unknown": 0
