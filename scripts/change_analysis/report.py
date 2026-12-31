@@ -90,9 +90,47 @@ def build_report(data):
                     language_summary["common"].get(metric, 0) + value
                 )
 
+
+    file_observations = []
+
+    for record in data.get("records", {}).values():
+        if record.get("event_type") != "push":
+            continue
+
+        observations = record.get("structural_observations", {})
+
+        for changed_file in record.get("diff", {}).get("files", []):
+            path = changed_file["path"]
+            observation = observations.get(path)
+
+            file_observations.append({
+                "event_id": record.get("event_id"),
+                "timestamp": record.get("commit_timestamp"),
+                "path": path,
+                "old_path": changed_file.get("old_path"),
+                "additions": changed_file.get("additions", 0),
+                "deletions": changed_file.get("deletions", 0),
+                "language": observation.get("language") if observation else None,
+                "status": observation.get("status") if observation else "unobserved",
+                "common": observation.get("common") if observation else None,
+                "language_specific": (
+                    observation.get("language_specific") if observation else None
+                ),
+            })
+
+    file_observations.sort(
+        key=lambda item: (
+            item["timestamp"] is None,
+            item["timestamp"] or "",
+            item["event_id"] or "",
+            item["path"],
+        )
+    )
+
     return {
         "daily": dict(sorted(daily.items())),
         "monthly": dict(sorted(monthly.items())),
         "languages": dict(sorted(languages.items())),
         "structural": structural,
+        "files": file_observations,
     }
