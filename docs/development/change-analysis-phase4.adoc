@@ -1,0 +1,25 @@
+= 変更規模分析 Phase 4
+:lang: ja
+
+== 目的
+
+単一リポジトリ内の変更履歴をJSONとGitで管理し、時系列集計を実施する。
+
+== 保存形式
+
+* schema_version=2
+* analysis-dataブランチにchange-analysis.jsonを保存
+* commit_timestampをイベントに追加
+* timelineをトップレベルに追加
+* 既存の集計はPushのみを対象とする
+
+== 移行
+
+* v1データを読み込み、v2として保存する
+* Gitコミット日時を利用する
+* 既存のイベント識別子と解析結果を保持する
+
+== 対象外
+
+* SQLite
+* リポジトリ横断集計
