@@ -1,0 +1,201 @@
+{
+  "aggregate": {
+    "additions": 997,
+    "ast_changes": {
+      "classes": {
+        "added": 1,
+        "modified": 0,
+        "removed": 0
+      },
+      "functions": {
+        "added": 28,
+        "modified": 0,
+        "removed": 0
+      }
+    },
+    "basis": "push",
+    "deletions": 0,
+    "files_changed": 4,
+    "pull_request_event_count": 0,
+    "push_event_count": 1,
+    "python_ast": {
+      "ast_nodes": 5012,
+      "classes": 1,
+      "decision_points": 98,
+      "files_analyzed": 2,
+      "functions": 28,
+      "imports": 20,
+      "syntax_errors": 0
+    },
+    "python_files_changed": 2
+  },
+  "records": {
+    "push:748955b0ebd861326b6e69a4aee72251fad55b6ae929c16ddd14287a7584a726": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 1,
+          "added_names": [
+            "ChangeAnalysisTests"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 28,
+          "added_names": [
+            "ChangeAnalysisTests._commit",
+            "ChangeAnalysisTests._git",
+            "ChangeAnalysisTests._pull_request_payload",
+            "ChangeAnalysisTests._push_payload",
+            "ChangeAnalysisTests.setUp",
+            "ChangeAnalysisTests.test_ast_comparison_counts_added_removed_and_modified_qualified_names",
+            "ChangeAnalysisTests.test_default_cli_mode_does_not_persist_data",
+            "ChangeAnalysisTests.test_invalid_python_is_reported_without_losing_git_diff",
+            "ChangeAnalysisTests.test_pr_and_push_are_distinct_and_aggregate_counts_only_push",
+            "ChangeAnalysisTests.test_push_record_contains_git_diff_and_python_ast_metrics",
+            "ChangeAnalysisTests.test_renamed_file_records_both_paths",
+            "ChangeAnalysisTests.test_saving_same_event_twice_is_idempotent",
+            "ChangeAnalysisTests.test_squash_merge_uses_merge_commit_as_analysis_head",
+            "ChangeAnalysisTests.test_unmerged_pull_request_is_rejected",
+            "ChangeAnalysisTests.test_write_mode_persists_analysis_data",
+            "_aggregate",
+            "_analyze_python_files",
+            "_analyze_python_files.collect_definitions",
+            "_analyze_python_files.compare_definitions",
+            "_diff_files",
+            "_event_identity",
+            "_git",
+            "_parse_event",
+            "_read_blob",
+            "_validate_sha",
+            "analyze_event",
+            "main",
+            "save_record"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "ce5a5aa920c07dc96896ac4323b940b9c0fbe7d8",
+      "comparison": "direct",
+      "diff": {
+        "additions": 997,
+        "binary_files": 0,
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 74,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": ".github/workflows/change-analysis.yml",
+            "renamed": false
+          },
+          {
+            "additions": 47,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "docs/development/change-analysis-phase1.adoc",
+            "renamed": false
+          },
+          {
+            "additions": 560,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/analyze_changes.py",
+            "renamed": false
+          },
+          {
+            "additions": 316,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_analyze_changes.py",
+            "renamed": false
+          }
+        ],
+        "files_changed": 4,
+        "python_files_changed": 2
+      },
+      "event_id": "push:748955b0ebd861326b6e69a4aee72251fad55b6ae929c16ddd14287a7584a726",
+      "event_type": "push",
+      "head_sha": "ed0e353928096ce425347d1847de40885af1de65",
+      "merge_commit_sha": null,
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 5012,
+        "changes": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "ChangeAnalysisTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 28,
+            "added_names": [
+              "ChangeAnalysisTests._commit",
+              "ChangeAnalysisTests._git",
+              "ChangeAnalysisTests._pull_request_payload",
+              "ChangeAnalysisTests._push_payload",
+              "ChangeAnalysisTests.setUp",
+              "ChangeAnalysisTests.test_ast_comparison_counts_added_removed_and_modified_qualified_names",
+              "ChangeAnalysisTests.test_default_cli_mode_does_not_persist_data",
+              "ChangeAnalysisTests.test_invalid_python_is_reported_without_losing_git_diff",
+              "ChangeAnalysisTests.test_pr_and_push_are_distinct_and_aggregate_counts_only_push",
+              "ChangeAnalysisTests.test_push_record_contains_git_diff_and_python_ast_metrics",
+              "ChangeAnalysisTests.test_renamed_file_records_both_paths",
+              "ChangeAnalysisTests.test_saving_same_event_twice_is_idempotent",
+              "ChangeAnalysisTests.test_squash_merge_uses_merge_commit_as_analysis_head",
+              "ChangeAnalysisTests.test_unmerged_pull_request_is_rejected",
+              "ChangeAnalysisTests.test_write_mode_persists_analysis_data",
+              "_aggregate",
+              "_analyze_python_files",
+              "_analyze_python_files.collect_definitions",
+              "_analyze_python_files.compare_definitions",
+              "_diff_files",
+              "_event_identity",
+              "_git",
+              "_parse_event",
+              "_read_blob",
+              "_validate_sha",
+              "analyze_event",
+              "main",
+              "save_record"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 1,
+        "decision_points": 98,
+        "diagnostics": [],
+        "files_analyzed": 2,
+        "functions": 28,
+        "imports": 20,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "ce5a5aa920c07dc96896ac4323b940b9c0fbe7d8",
+        "comparison": "direct",
+        "head": "ed0e353928096ce425347d1847de40885af1de65"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard"
+    }
+  },
+  "schema_version": 1
+}
