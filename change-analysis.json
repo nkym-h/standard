@@ -1,6 +1,6 @@
 {
   "aggregate": {
-    "additions": 3091,
+    "additions": 3152,
     "ast_changes": {
       "classes": {
         "added": 17,
@@ -15,12 +15,12 @@
     },
     "basis": "push",
     "deletions": 36,
-    "files_changed": 46,
+    "files_changed": 48,
     "language_metrics": {
       "asciidoc": {
-        "added": 34,
+        "added": 41,
         "diagnostics": [],
-        "files_analyzed": 4,
+        "files_analyzed": 6,
         "modified": 0,
         "removed": 0
       },
@@ -33,7 +33,7 @@
       }
     },
     "pull_request_event_count": 3,
-    "push_event_count": 7,
+    "push_event_count": 8,
     "python_ast": {
       "ast_nodes": 20689,
       "classes": 19,
@@ -3402,6 +3402,106 @@
           "status": "success"
         }
       }
+    },
+    "push:fe2a2e97dc0c9eeafe470df41600da94d20dc8ff641752141ad54c98d01780bb": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 0,
+          "added_names": [],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 0,
+          "added_names": [],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "0728ead4c3f69f7b7b5ebe245c3b5c612ec4adbf",
+      "commit_timestamp": "2027-01-01T03:53:35+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 61,
+        "binary_files": 0,
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 24,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "docs/design/change-analysis.adoc",
+            "renamed": false
+          },
+          {
+            "additions": 37,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "docs/operations/change-analysis-setup.adoc",
+            "renamed": false
+          }
+        ],
+        "files_changed": 2,
+        "python_files_changed": 0
+      },
+      "event_id": "push:fe2a2e97dc0c9eeafe470df41600da94d20dc8ff641752141ad54c98d01780bb",
+      "event_type": "push",
+      "head_sha": "31c18a8e47f1c3e4867ace959b8bacbc9fafa779",
+      "language_metrics": {
+        "asciidoc": {
+          "added": 7,
+          "diagnostics": [],
+          "files_analyzed": 2,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        }
+      },
+      "merge_commit_sha": null,
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 0,
+        "changes": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 0,
+        "decision_points": 0,
+        "diagnostics": [],
+        "files_analyzed": 0,
+        "functions": 0,
+        "imports": 0,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "0728ead4c3f69f7b7b5ebe245c3b5c612ec4adbf",
+        "comparison": "direct",
+        "head": "31c18a8e47f1c3e4867ace959b8bacbc9fafa779"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard",
+      "structural_observations": {}
     }
   },
   "schema_version": 3,
@@ -3447,6 +3547,12 @@
       "deletions": 0,
       "event_id": "push:7b263456cc7a5a3c1bce4354c0cb2fbf62758c96b1df145b760f60dfab7240cc",
       "timestamp": "2027-01-01T03:45:51+09:00"
+    },
+    {
+      "additions": 61,
+      "deletions": 0,
+      "event_id": "push:fe2a2e97dc0c9eeafe470df41600da94d20dc8ff641752141ad54c98d01780bb",
+      "timestamp": "2027-01-01T03:53:35+09:00"
     }
   ]
 }
