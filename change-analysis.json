@@ -16,7 +16,8 @@
     "basis": "push",
     "deletions": 0,
     "files_changed": 4,
-    "pull_request_event_count": 1,
+    "language_metrics": {},
+    "pull_request_event_count": 2,
     "push_event_count": 1,
     "python_ast": {
       "ast_nodes": 5012,
@@ -30,6 +31,109 @@
     "python_files_changed": 2
   },
   "records": {
+    "pull_request:ac8c93126c42966f033a8db777d64542b54b0ec87e32662ef9f9a8b27c63a524": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 0,
+          "added_names": [],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 0,
+          "added_names": [],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "b6c6fe06dacf52782a72b73c9964f2fa5106b338",
+      "change_assessment": {
+        "components": {
+          "git": 3,
+          "languages": 2,
+          "python_ast": 0
+        },
+        "insufficient_change_candidate": true,
+        "level": "small",
+        "score": 5,
+        "scoring_version": 1
+      },
+      "commit_timestamp": "2026-12-31T18:12:05+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 1,
+        "binary_files": 0,
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 1,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": ".github/workflows/change-analysis.yml",
+            "renamed": false
+          }
+        ],
+        "files_changed": 1,
+        "python_files_changed": 0
+      },
+      "event_id": "pull_request:ac8c93126c42966f033a8db777d64542b54b0ec87e32662ef9f9a8b27c63a524",
+      "event_type": "pull_request",
+      "head_sha": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597",
+      "language_metrics": {
+        "yaml": {
+          "added": 1,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        }
+      },
+      "merge_commit_sha": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597",
+      "pull_request_head_sha": "4ca87c41745f8fd8aae84df1115a9af1c6df2214",
+      "pull_request_number": 16,
+      "python_ast": {
+        "ast_nodes": 0,
+        "changes": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 0,
+        "decision_points": 0,
+        "diagnostics": [],
+        "files_analyzed": 0,
+        "functions": 0,
+        "imports": 0,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "b6c6fe06dacf52782a72b73c9964f2fa5106b338",
+        "comparison": "direct",
+        "head": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard"
+    },
     "pull_request:d42c3ac3d6e9269228957adfb6152cf461c1fcde39a530bf95cfbfdea0eb0f35": {
       "analysis_version": 2,
       "ast_changes": {
@@ -82,6 +186,18 @@
         }
       },
       "base_sha": "ce5a5aa920c07dc96896ac4323b940b9c0fbe7d8",
+      "change_assessment": {
+        "components": {
+          "git": 50,
+          "languages": 0,
+          "python_ast": 25
+        },
+        "insufficient_change_candidate": false,
+        "level": "large",
+        "score": 75,
+        "scoring_version": 1
+      },
+      "commit_timestamp": "2026-12-31T15:54:12+09:00",
       "comparison": "direct",
       "diff": {
         "additions": 997,
@@ -127,6 +243,7 @@
       "event_id": "pull_request:d42c3ac3d6e9269228957adfb6152cf461c1fcde39a530bf95cfbfdea0eb0f35",
       "event_type": "pull_request",
       "head_sha": "ed0e353928096ce425347d1847de40885af1de65",
+      "language_metrics": {},
       "merge_commit_sha": "ed0e353928096ce425347d1847de40885af1de65",
       "pull_request_head_sha": "4076044aa58421ac87a549715aea8a3ef96cce24",
       "pull_request_number": 11,
@@ -249,6 +366,18 @@
         }
       },
       "base_sha": "ce5a5aa920c07dc96896ac4323b940b9c0fbe7d8",
+      "change_assessment": {
+        "components": {
+          "git": 50,
+          "languages": 0,
+          "python_ast": 25
+        },
+        "insufficient_change_candidate": false,
+        "level": "large",
+        "score": 75,
+        "scoring_version": 1
+      },
+      "commit_timestamp": "2026-12-31T15:54:12+09:00",
       "comparison": "direct",
       "diff": {
         "additions": 997,
@@ -294,6 +423,7 @@
       "event_id": "push:748955b0ebd861326b6e69a4aee72251fad55b6ae929c16ddd14287a7584a726",
       "event_type": "push",
       "head_sha": "ed0e353928096ce425347d1847de40885af1de65",
+      "language_metrics": {},
       "merge_commit_sha": null,
       "pull_request_number": null,
       "python_ast": {
@@ -364,5 +494,14 @@
       "repository": "nkym-h/standard"
     }
   },
-  "schema_version": 1
+  "schema_version": 2,
+  "timeline": [
+    {
+      "additions": 997,
+      "deletions": 0,
+      "event_id": "push:748955b0ebd861326b6e69a4aee72251fad55b6ae929c16ddd14287a7584a726",
+      "score": 75,
+      "timestamp": "2026-12-31T15:54:12+09:00"
+    }
+  ]
 }
