@@ -59,6 +59,36 @@ def generate(source, destination):
         for metric, value in sorted(values["common"].items()):
             language_structural_rows.append((language, metric, value))
 
+    file_rows = []
+    for item in report["files"]:
+        common = item["common"] or {}
+        structure = common.get("structure") or {}
+        delta = structure.get("delta") or {}
+        definitions = common.get("definitions") or {}
+
+        functions = definitions.get("functions") or {}
+        classes = definitions.get("classes") or {}
+
+        file_rows.append((
+            item["timestamp"] or "unknown",
+            item["event_id"],
+            item["path"],
+            item["language"] or "unknown",
+            item["status"],
+            item["additions"],
+            item["deletions"],
+            delta.get("functions", "-"),
+            delta.get("classes", "-"),
+            delta.get("branches", "-"),
+            delta.get("loops", "-"),
+            functions.get("added", "-"),
+            functions.get("removed", "-"),
+            functions.get("modified", "-"),
+            classes.get("added", "-"),
+            classes.get("removed", "-"),
+            classes.get("modified", "-"),
+        ))
+
     page = (
         "<!doctype html><html lang='ja'><meta charset='utf-8'>"
         "<title>変更観測ダッシュボード</title>"
@@ -75,6 +105,17 @@ def generate(source, destination):
         + table(("言語", "項目", "増減"), language_structural_rows)
         + "<h2>解析状態</h2>"
         + table(("状態", "件数"), status_rows)
+        + "<h2>Push・ファイル別観測値</h2>"
+        + table(
+            (
+                "日時", "イベント", "ファイル", "言語", "解析状態",
+                "追加行", "削除行",
+                "関数増減", "クラス増減", "分岐増減", "ループ増減",
+                "関数追加", "関数削除", "関数変更",
+                "クラス追加", "クラス削除", "クラス変更",
+            ),
+            file_rows,
+        )
         + "</html>"
     )
 
