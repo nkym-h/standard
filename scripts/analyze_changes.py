@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 ANALYSIS_VERSION = 2
 DATA_FILENAME = "change-analysis.json"
 _SHA_PATTERN = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
@@ -430,6 +430,8 @@ def analyze_event(
         "language_metrics": _analyze_languages(repository, _git(repository, "merge-base", details["base_sha"], details["head_sha"]).decode("ascii").strip() if details["comparison"] == "merge_base" else details["base_sha"], details["head_sha"], files),
     }
     from scripts.change_analysis.scoring import assess
+    from scripts.change_analysis.history import commit_timestamp
+    record["commit_timestamp"] = commit_timestamp(repository, details["head_sha"])
     record["change_assessment"] = assess(record)
     return record
 
@@ -495,8 +497,9 @@ def _aggregate(records: dict[str, dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-def save_record(data_directory: Path, record: dict[str, Any]) -> bool:
+def save_record(data_directory: Path, record: dict[str, Any], repository: Path | None = None) -> bool:
     """Upsert one event and its push-only aggregate; return whether data changed."""
+    from scripts.change_analysis.history import migrate_records, timeline
     data_directory.mkdir(parents=True, exist_ok=True)
     data_path = data_directory / DATA_FILENAME
     if data_path.exists():
@@ -506,7 +509,7 @@ def save_record(data_directory: Path, record: dict[str, Any]) -> bool:
             raise ValueError(f"Unable to read existing analysis data: {error}") from error
         if (
             not isinstance(data, dict)
-            or data.get("schema_version") != SCHEMA_VERSION
+            or data.get("schema_version") not in (1, SCHEMA_VERSION)
             or not isinstance(data.get("records"), dict)
         ):
             raise ValueError(f"Unsupported analysis data format: {data_path}")
@@ -514,12 +517,15 @@ def save_record(data_directory: Path, record: dict[str, Any]) -> bool:
     else:
         records = {}
 
+    records = migrate_records(repository, records) if repository is not None else records
+    record = migrate_records(repository, {record["event_id"]: record})[record["event_id"]] if repository is not None else record
     records[record["event_id"]] = record
     ordered_records = dict(sorted(records.items()))
     updated = {
         "schema_version": SCHEMA_VERSION,
         "records": ordered_records,
         "aggregate": _aggregate(ordered_records),
+        "timeline": timeline(ordered_records),
     }
     serialized = json.dumps(
         updated, ensure_ascii=False, indent=2, sort_keys=True
@@ -592,7 +598,7 @@ def main(argv: list[str] | None = None) -> int:
             raise ValueError("GitHub event payload must be a JSON object.")
         record = analyze_event(args.repo, args.event_name, payload)
         if args.write:
-            save_record(args.data_dir, record)
+            save_record(args.data_dir, record, args.repo)
         print(json.dumps(record, ensure_ascii=False, indent=2))
         return 0
     except (OSError, UnicodeError, json.JSONDecodeError, RuntimeError, ValueError) as error:
