@@ -157,7 +157,7 @@ jobs:
           print(f"AsciiDoc basic validation passed for {len(files)} file(s).")
           PY
 
-           - name: Install Python test dependencies
+      - name: Install Python test dependencies
         run: |
           if [ -f requirements-change-analysis.txt ]; then
             python3 -m pip install -r requirements-change-analysis.txt
