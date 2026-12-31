@@ -1,0 +1,117 @@
+= 変更規模観測システム 設計書
+:toc:
+:sectnums:
+
+== 目的
+
+本システムは、Gitリポジトリにおけるコード変更を定量的に観測する。
+
+変更規模のスコアリング、品質評価、警告判定は行わない。
+
+== 基本方針
+
+* GitHub Flowを採用する。
+* Pull RequestはSquash mergeする。
+* mainブランチへのPushを観測対象とする。
+* 観測データはJSONとGitで保存する。
+* データベースは使用しない。
+* リポジトリ横断集計は別途設計する。
+
+== システム構成
+
+[source,text]
+----
+GitHub Pull Request
+        |
+        v
+Squash merge
+        |
+        v
+main Push
+        |
+        v
+GitHub Actions
+        |
+        v
+Git差分解析 + Tree-sitter AST解析
+        |
+        v
+JSON v3
+        |
+        v
+analysis-dataブランチ
+        |
+        +-- change-analysis.json
+        +-- report.json
+        +-- dashboard.html
+----
+
+== 主要コンポーネント
+
+* `scripts/analyze_changes.py`: 変更解析
+* `scripts/change_analysis/history.py`: 観測履歴管理
+* `scripts/change_analysis/report.py`: 集計レポート生成
+* `scripts/change_analysis/grammars.py`: Tree-sitter文法定義
+* `scripts/change_analysis/unified_ast.py`: 共通AST解析
+* `scripts/change_analysis/file_types.py`: ファイル形式判別
+* `scripts/generate_change_dashboard.py`: HTML生成
+* `.github/workflows/change-analysis.yml`: 自動実行
+
+== 観測データ
+
+=== Git観測値
+
+* 変更ファイル数
+* 追加行数
+* 削除行数
+* ファイルパス
+* 変更イベント
+
+=== 共通AST観測値
+
+* 関数・メソッドの追加、削除、変更
+* クラス・構造体の追加、削除、変更
+* 条件分岐の増減
+* ループの増減
+
+=== 言語固有観測値
+
+言語固有の観測値は共通観測値と分離する。
+
+現時点で未実装の場合は `null` として扱う。
+
+=== 解析状態
+
+* success
+* failed
+* unsupported
+* unobserved
+
+未観測・解析失敗は数値0と区別する。
+
+== JSONスキーマ
+
+スキーマバージョンは3とする。
+
+履歴にはイベント単位のレコードを保存する。
+
+各レコードはGit差分、構造観測値、解析状態を保持する。
+
+過去の履歴に存在しないAST観測値を推測して補完しない。
+
+== ダッシュボード
+
+* 日別の変更規模
+* 言語別の構造観測値
+* Push単位の変更履歴
+* ファイル別のGit差分
+* ファイル別のAST観測値
+* 解析状態
+
+ファイル形式とAST解析状態は独立して表示する。
+
+== 拡張方針
+
+既存JSON形式との互換性を優先する。
+
+言語固有観測値やリポジトリ横断集計は、要件確定後に別途設計する。
