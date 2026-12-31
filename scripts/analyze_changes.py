@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Any
 
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 ANALYSIS_VERSION = 2
 DATA_FILENAME = "change-analysis.json"
 _SHA_PATTERN = re.compile(r"^(?:[0-9a-f]{40}|[0-9a-f]{64})$")
@@ -387,6 +387,57 @@ def _analyze_languages(repository, base_sha, head_sha, files):
     return results
 
 
+
+def _analyze_unified_ast(repository, base_sha, head_sha, files):
+    """Collect language-specific structural observations."""
+    from scripts.change_analysis.grammars import EXTENSIONS, GRAMMARS
+    from scripts.change_analysis.structural_nodes import NODE_TYPES
+    from scripts.change_analysis.unified_ast import compare as compare_ast
+    from scripts.change_analysis.definitions import compare as compare_definitions
+
+    results = {}
+    for changed_file in files:
+        path = changed_file["path"]
+        old_path = changed_file.get("old_path") or path
+        language = EXTENSIONS.get(Path(path).suffix.lower())
+        if language is None:
+            language = EXTENSIONS.get(Path(old_path).suffix.lower())
+        if language is None:
+            continue
+
+        before = None if set(base_sha) == {"0"} else _read_blob(
+            repository, base_sha, old_path
+        )
+        after = _read_blob(repository, head_sha, path)
+
+        grammar = GRAMMARS[language]
+        structure = compare_ast(before, after, grammar, NODE_TYPES[language])
+        definitions = compare_definitions(before, after, grammar, language)
+
+        status = (
+            "success"
+            if structure["status"] == "success"
+            and definitions["status"] == "success"
+            else "failed"
+        )
+
+        results[path] = {
+            "language": language,
+            "status": status,
+            "common": {
+                "structure": structure if status == "success" else None,
+                "definitions": definitions["changes"] if status == "success" else None,
+            },
+            "language_specific": None,
+            "diagnostics": (
+                structure.get("before", {}).get("diagnostics", [])
+                + structure.get("after", {}).get("diagnostics", [])
+                + definitions.get("diagnostics", [])
+            ),
+        }
+
+    return results
+
 def analyze_event(
     repository: Path, event_name: str, payload: dict[str, Any]
 ) -> dict[str, Any]:
@@ -427,12 +478,13 @@ def analyze_event(
         },
         "python_ast": python_ast,
         "ast_changes": python_ast["changes"],
+        "structural_observations": _analyze_unified_ast(
+            repository, details["base_sha"], details["head_sha"], files
+        ),
         "language_metrics": _analyze_languages(repository, _git(repository, "merge-base", details["base_sha"], details["head_sha"]).decode("ascii").strip() if details["comparison"] == "merge_base" else details["base_sha"], details["head_sha"], files),
     }
-    from scripts.change_analysis.scoring import assess
     from scripts.change_analysis.history import commit_timestamp
     record["commit_timestamp"] = commit_timestamp(repository, details["head_sha"])
-    record["change_assessment"] = assess(record)
     return record
 
 
@@ -509,7 +561,7 @@ def save_record(data_directory: Path, record: dict[str, Any], repository: Path |
             raise ValueError(f"Unable to read existing analysis data: {error}") from error
         if (
             not isinstance(data, dict)
-            or data.get("schema_version") not in (1, SCHEMA_VERSION)
+            or data.get("schema_version") not in (1, 2, SCHEMA_VERSION)
             or not isinstance(data.get("records"), dict)
         ):
             raise ValueError(f"Unsupported analysis data format: {data_path}")
@@ -517,8 +569,8 @@ def save_record(data_directory: Path, record: dict[str, Any], repository: Path |
     else:
         records = {}
 
-    records = migrate_records(repository, records) if repository is not None else records
-    record = migrate_records(repository, {record["event_id"]: record})[record["event_id"]] if repository is not None else record
+    records = migrate_records(repository, records)
+    record = migrate_records(repository, {record["event_id"]: record})[record["event_id"]]
     records[record["event_id"]] = record
     ordered_records = dict(sorted(records.items()))
     updated = {
