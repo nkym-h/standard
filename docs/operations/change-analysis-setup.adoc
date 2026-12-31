@@ -1,0 +1,111 @@
+= 変更規模観測システム 初期構築・利用手順書
+:toc:
+:sectnums:
+
+== 前提条件
+
+* GitHubリポジトリ
+* GitHub Actions
+* Python 3
+* Git
+* Squash mergeによるGitHub Flow
+
+== 初期構築
+
+=== リポジトリ取得
+
+[source,bash]
+----
+git clone https://github.com/nkym-h/standard.git
+cd standard
+----
+
+=== Python依存関係
+
+[source,bash]
+----
+python3 -m venv .venv
+source .venv/bin/activate
+python3 -m pip install -r requirements-change-analysis.txt
+----
+
+=== GitHub Actions
+
+`.github/workflows/change-analysis.yml` を確認する。
+
+mainへのPushを契機として変更解析を実行する。
+
+GitHub Actionsの書き込み権限およびブランチ保護設定は、Workflowの実装に合わせて確認する。
+
+== データ保存
+
+観測結果は `analysis-data` ブランチに保存する。
+
+* `change-analysis.json`: 観測履歴
+* `report.json`: 集計結果
+* `dashboard.html`: 表示用HTML
+
+== データ確認
+
+[source,bash]
+----
+git fetch origin analysis-data
+git show origin/analysis-data:change-analysis.json | python3 -m json.tool
+----
+
+== ダッシュボード確認
+
+[source,bash]
+----
+git show origin/analysis-data:dashboard.html > /tmp/change-analysis-dashboard.html
+----
+
+生成したHTMLをブラウザで開く。
+
+== ファイル別観測
+
+ダッシュボードのPush・ファイル別観測値から以下を確認する。
+
+* ファイルパス
+* 言語・形式
+* Git追加・削除行数
+* 共通AST観測値
+* 解析状態
+
+`unobserved` は解析失敗を意味しない。
+
+== テスト
+
+[source,bash]
+----
+python3 -m unittest discover -s tests -p 'test_*.py'
+----
+
+== 運用
+
+. featureブランチで変更する。
+. Pull Requestを作成する。
+. CI成功を確認する。
+. Squash mergeする。
+. main Push後のChange Analysis Workflowを確認する。
+. analysis-dataブランチのJSONとHTMLを確認する。
+
+== 障害対応
+
+=== Workflow失敗
+
+GitHub Actionsの実行ログを確認する。
+
+=== データ未更新
+
+* main Pushの有無
+* Workflowの実行状態
+* analysis-dataへの書き込み結果
+
+を確認する。
+
+=== AST未観測
+
+解析対象外、過去データ、解析失敗を区別する。
+
+未観測値を0として扱わない。
