@@ -1,21 +1,21 @@
 {
   "aggregate": {
-    "additions": 1163,
+    "additions": 2574,
     "ast_changes": {
       "classes": {
-        "added": 2,
-        "modified": 0,
+        "added": 15,
+        "modified": 2,
         "removed": 0
       },
       "functions": {
-        "added": 33,
-        "modified": 0,
+        "added": 86,
+        "modified": 8,
         "removed": 0
       }
     },
     "basis": "push",
-    "deletions": 0,
-    "files_changed": 12,
+    "deletions": 35,
+    "files_changed": 37,
     "language_metrics": {
       "asciidoc": {
         "added": 4,
@@ -27,23 +27,23 @@
       "yaml": {
         "added": 1,
         "diagnostics": [],
-        "files_analyzed": 1,
-        "modified": 0,
-        "removed": 0
+        "files_analyzed": 2,
+        "modified": 1,
+        "removed": 3
       }
     },
     "pull_request_event_count": 3,
-    "push_event_count": 3,
+    "push_event_count": 4,
     "python_ast": {
-      "ast_nodes": 6161,
-      "classes": 2,
-      "decision_points": 108,
-      "files_analyzed": 7,
-      "functions": 36,
-      "imports": 38,
+      "ast_nodes": 17734,
+      "classes": 17,
+      "decision_points": 380,
+      "files_analyzed": 30,
+      "functions": 117,
+      "imports": 137,
       "syntax_errors": 0
     },
-    "python_files_changed": 7
+    "python_files_changed": 30
   },
   "records": {
     "pull_request:0b030fb6502edd47354b08c91fb902ec91b11a8f85062ed1a34644a39d9a2faf": {
@@ -75,17 +75,6 @@
         }
       },
       "base_sha": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597",
-      "change_assessment": {
-        "components": {
-          "git": 50,
-          "languages": 8,
-          "python_ast": 25
-        },
-        "insufficient_change_candidate": false,
-        "level": "large",
-        "score": 83,
-        "scoring_version": 1
-      },
       "commit_timestamp": "2027-01-01T01:41:41+09:00",
       "comparison": "direct",
       "diff": {
@@ -234,17 +223,6 @@
         }
       },
       "base_sha": "b6c6fe06dacf52782a72b73c9964f2fa5106b338",
-      "change_assessment": {
-        "components": {
-          "git": 3,
-          "languages": 2,
-          "python_ast": 0
-        },
-        "insufficient_change_candidate": true,
-        "level": "small",
-        "score": 5,
-        "scoring_version": 1
-      },
       "commit_timestamp": "2026-12-31T18:12:05+09:00",
       "comparison": "direct",
       "diff": {
@@ -368,17 +346,6 @@
         }
       },
       "base_sha": "ce5a5aa920c07dc96896ac4323b940b9c0fbe7d8",
-      "change_assessment": {
-        "components": {
-          "git": 50,
-          "languages": 0,
-          "python_ast": 25
-        },
-        "insufficient_change_candidate": false,
-        "level": "large",
-        "score": 75,
-        "scoring_version": 1
-      },
       "commit_timestamp": "2026-12-31T15:54:12+09:00",
       "comparison": "direct",
       "diff": {
@@ -496,6 +463,1835 @@
       "ref": "refs/heads/main",
       "repository": "nkym-h/standard"
     },
+    "push:53e4f12ededaf8f105d333a755136d3a85b6fa387e193552618378e044a4901b": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 13,
+          "added_names": [
+            "DefinitionComparisonTests",
+            "GrammarIntegrationTests",
+            "MultilanguageAstTests",
+            "MultilanguageChangeTests",
+            "PerlPowerShellDefinitionTests",
+            "PerlPowerShellTests",
+            "ScopeLoopTests",
+            "UnifiedAstAcceptanceTests",
+            "UnifiedAstEvaluationTests",
+            "UnifiedAstIntegrationTests",
+            "UnifiedAstMigrationTests",
+            "UnifiedAstParityTests",
+            "UnifiedAstStatusTests"
+          ],
+          "modified": 2,
+          "modified_names": [
+            "HistoryTests",
+            "ReportTests"
+          ],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 53,
+          "added_names": [
+            "DefinitionComparisonTests.test_class_method",
+            "DefinitionComparisonTests.test_function_added",
+            "DefinitionComparisonTests.test_function_body_modified",
+            "DefinitionComparisonTests.test_function_removed",
+            "DefinitionComparisonTests.test_nested_function",
+            "DefinitionComparisonTests.test_no_change",
+            "DefinitionComparisonTests.test_rename",
+            "GrammarIntegrationTests.test_grammar_and_node_configuration",
+            "GrammarIntegrationTests.test_python_observation",
+            "MultilanguageAstTests.test_failure_is_not_zero",
+            "MultilanguageAstTests.test_samples",
+            "MultilanguageChangeTests.test_definition_changes",
+            "PerlPowerShellDefinitionTests.test_definition_changes",
+            "PerlPowerShellDefinitionTests.test_failure_is_not_zero",
+            "PerlPowerShellTests.test_failure_is_not_zero",
+            "PerlPowerShellTests.test_function_and_branch",
+            "PerlPowerShellTests.test_function_change",
+            "ScopeLoopTests.test_loop_delta",
+            "ScopeLoopTests.test_scoped_methods",
+            "UnifiedAstAcceptanceTests.test_control_structure_delta",
+            "UnifiedAstAcceptanceTests.test_no_change",
+            "UnifiedAstAcceptanceTests.test_rename",
+            "UnifiedAstEvaluationTests.test_analysis_failure_is_not_zero",
+            "UnifiedAstEvaluationTests.test_common_observations_match",
+            "UnifiedAstIntegrationTests.commit",
+            "UnifiedAstIntegrationTests.setUp",
+            "UnifiedAstIntegrationTests.test_c_function_body_change",
+            "UnifiedAstMigrationTests.test_failed_observation_is_not_aggregated",
+            "UnifiedAstMigrationTests.test_legacy_record_remains_unobserved",
+            "UnifiedAstParityTests.test_definition_change_parity",
+            "UnifiedAstStatusTests.test_comparison_failure_has_no_delta",
+            "UnifiedAstStatusTests.test_empty_source_is_success_with_zero",
+            "UnifiedAstStatusTests.test_invalid_source_is_failed_without_metrics",
+            "UnifiedAstStatusTests.test_valid_zero_delta",
+            "_analyze_unified_ast",
+            "collect",
+            "collect.find_name",
+            "collect.walk",
+            "collect_definitions",
+            "collect_definitions.walk",
+            "collect_python_definitions",
+            "collect_python_definitions.walk",
+            "compare",
+            "compare_definitions",
+            "compare_python_definitions",
+            "count_loops",
+            "generate.table",
+            "nodes",
+            "observe",
+            "observe_python_ast",
+            "observe_tree_sitter",
+            "scoped_methods",
+            "scoped_methods.walk"
+          ],
+          "modified": 8,
+          "modified_names": [
+            "HistoryTests.test_timeline_push_only",
+            "ReportTests.test_push_only",
+            "analyze_event",
+            "build_report",
+            "generate",
+            "migrate_records",
+            "save_record",
+            "timeline"
+          ],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "bb7f38f7f6291ac250fc17443b7852b300c1ef92",
+      "commit_timestamp": "2027-01-01T03:05:48+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 1411,
+        "binary_files": 0,
+        "deletions": 35,
+        "files": [
+          {
+            "additions": 1,
+            "binary": false,
+            "deletions": 7,
+            "old_path": null,
+            "path": ".github/workflows/change-analysis.yml",
+            "renamed": false
+          },
+          {
+            "additions": 3,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "requirements-change-analysis.txt",
+            "renamed": false
+          },
+          {
+            "additions": 58,
+            "binary": false,
+            "deletions": 6,
+            "old_path": null,
+            "path": "scripts/analyze_changes.py",
+            "renamed": false
+          },
+          {
+            "additions": 92,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/definitions.py",
+            "renamed": false
+          },
+          {
+            "additions": 45,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/grammars.py",
+            "renamed": false
+          },
+          {
+            "additions": 3,
+            "binary": false,
+            "deletions": 4,
+            "old_path": null,
+            "path": "scripts/change_analysis/history.py",
+            "renamed": false
+          },
+          {
+            "additions": 81,
+            "binary": false,
+            "deletions": 10,
+            "old_path": null,
+            "path": "scripts/change_analysis/report.py",
+            "renamed": false
+          },
+          {
+            "additions": 64,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/structural_nodes.py",
+            "renamed": false
+          },
+          {
+            "additions": 64,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/unified_ast.py",
+            "renamed": false
+          },
+          {
+            "additions": 67,
+            "binary": false,
+            "deletions": 6,
+            "old_path": null,
+            "path": "scripts/generate_change_dashboard.py",
+            "renamed": false
+          },
+          {
+            "additions": 1,
+            "binary": false,
+            "deletions": 1,
+            "old_path": null,
+            "path": "tests/test_change_analysis_history.py",
+            "renamed": false
+          },
+          {
+            "additions": 2,
+            "binary": false,
+            "deletions": 1,
+            "old_path": null,
+            "path": "tests/test_change_analysis_report.py",
+            "renamed": false
+          },
+          {
+            "additions": 59,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_acceptance.py",
+            "renamed": false
+          },
+          {
+            "additions": 101,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_definitions.py",
+            "renamed": false
+          },
+          {
+            "additions": 68,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_evaluation.py",
+            "renamed": false
+          },
+          {
+            "additions": 27,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_grammars.py",
+            "renamed": false
+          },
+          {
+            "additions": 46,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_integration.py",
+            "renamed": false
+          },
+          {
+            "additions": 72,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_migration.py",
+            "renamed": false
+          },
+          {
+            "additions": 78,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_multilanguage.py",
+            "renamed": false
+          },
+          {
+            "additions": 96,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_multilanguage_changes.py",
+            "renamed": false
+          },
+          {
+            "additions": 71,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_parity.py",
+            "renamed": false
+          },
+          {
+            "additions": 88,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_perl_powershell.py",
+            "renamed": false
+          },
+          {
+            "additions": 65,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_perl_powershell_definitions.py",
+            "renamed": false
+          },
+          {
+            "additions": 112,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_scope_loops.py",
+            "renamed": false
+          },
+          {
+            "additions": 47,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_unified_ast_status.py",
+            "renamed": false
+          }
+        ],
+        "files_changed": 25,
+        "python_files_changed": 23
+      },
+      "event_id": "push:53e4f12ededaf8f105d333a755136d3a85b6fa387e193552618378e044a4901b",
+      "event_type": "push",
+      "head_sha": "c162c0758f6b513f318260311b36e9eb1838687d",
+      "language_metrics": {
+        "yaml": {
+          "added": 0,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 1,
+          "parse_errors": 0,
+          "removed": 3
+        }
+      },
+      "merge_commit_sha": null,
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 11573,
+        "changes": {
+          "classes": {
+            "added": 13,
+            "added_names": [
+              "DefinitionComparisonTests",
+              "GrammarIntegrationTests",
+              "MultilanguageAstTests",
+              "MultilanguageChangeTests",
+              "PerlPowerShellDefinitionTests",
+              "PerlPowerShellTests",
+              "ScopeLoopTests",
+              "UnifiedAstAcceptanceTests",
+              "UnifiedAstEvaluationTests",
+              "UnifiedAstIntegrationTests",
+              "UnifiedAstMigrationTests",
+              "UnifiedAstParityTests",
+              "UnifiedAstStatusTests"
+            ],
+            "modified": 2,
+            "modified_names": [
+              "HistoryTests",
+              "ReportTests"
+            ],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 53,
+            "added_names": [
+              "DefinitionComparisonTests.test_class_method",
+              "DefinitionComparisonTests.test_function_added",
+              "DefinitionComparisonTests.test_function_body_modified",
+              "DefinitionComparisonTests.test_function_removed",
+              "DefinitionComparisonTests.test_nested_function",
+              "DefinitionComparisonTests.test_no_change",
+              "DefinitionComparisonTests.test_rename",
+              "GrammarIntegrationTests.test_grammar_and_node_configuration",
+              "GrammarIntegrationTests.test_python_observation",
+              "MultilanguageAstTests.test_failure_is_not_zero",
+              "MultilanguageAstTests.test_samples",
+              "MultilanguageChangeTests.test_definition_changes",
+              "PerlPowerShellDefinitionTests.test_definition_changes",
+              "PerlPowerShellDefinitionTests.test_failure_is_not_zero",
+              "PerlPowerShellTests.test_failure_is_not_zero",
+              "PerlPowerShellTests.test_function_and_branch",
+              "PerlPowerShellTests.test_function_change",
+              "ScopeLoopTests.test_loop_delta",
+              "ScopeLoopTests.test_scoped_methods",
+              "UnifiedAstAcceptanceTests.test_control_structure_delta",
+              "UnifiedAstAcceptanceTests.test_no_change",
+              "UnifiedAstAcceptanceTests.test_rename",
+              "UnifiedAstEvaluationTests.test_analysis_failure_is_not_zero",
+              "UnifiedAstEvaluationTests.test_common_observations_match",
+              "UnifiedAstIntegrationTests.commit",
+              "UnifiedAstIntegrationTests.setUp",
+              "UnifiedAstIntegrationTests.test_c_function_body_change",
+              "UnifiedAstMigrationTests.test_failed_observation_is_not_aggregated",
+              "UnifiedAstMigrationTests.test_legacy_record_remains_unobserved",
+              "UnifiedAstParityTests.test_definition_change_parity",
+              "UnifiedAstStatusTests.test_comparison_failure_has_no_delta",
+              "UnifiedAstStatusTests.test_empty_source_is_success_with_zero",
+              "UnifiedAstStatusTests.test_invalid_source_is_failed_without_metrics",
+              "UnifiedAstStatusTests.test_valid_zero_delta",
+              "_analyze_unified_ast",
+              "collect",
+              "collect.find_name",
+              "collect.walk",
+              "collect_definitions",
+              "collect_definitions.walk",
+              "collect_python_definitions",
+              "collect_python_definitions.walk",
+              "compare",
+              "compare_definitions",
+              "compare_python_definitions",
+              "count_loops",
+              "generate.table",
+              "nodes",
+              "observe",
+              "observe_python_ast",
+              "observe_tree_sitter",
+              "scoped_methods",
+              "scoped_methods.walk"
+            ],
+            "modified": 8,
+            "modified_names": [
+              "HistoryTests.test_timeline_push_only",
+              "ReportTests.test_push_only",
+              "analyze_event",
+              "build_report",
+              "generate",
+              "migrate_records",
+              "save_record",
+              "timeline"
+            ],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 15,
+        "decision_points": 272,
+        "diagnostics": [],
+        "files_analyzed": 23,
+        "functions": 81,
+        "imports": 99,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "bb7f38f7f6291ac250fc17443b7852b300c1ef92",
+        "comparison": "direct",
+        "head": "c162c0758f6b513f318260311b36e9eb1838687d"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard",
+      "structural_observations": {
+        "scripts/analyze_changes.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 1,
+                "added_names": [
+                  "_analyze_unified_ast"
+                ],
+                "modified": 2,
+                "modified_names": [
+                  "analyze_event",
+                  "save_record"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 35,
+                  "classes": 0,
+                  "functions": 16,
+                  "loops": 10
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 33,
+                  "classes": 0,
+                  "functions": 15,
+                  "loops": 9
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 2,
+                "classes": 0,
+                "functions": 1,
+                "loops": 1
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/definitions.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 4,
+                "added_names": [
+                  "collect",
+                  "collect.find_name",
+                  "collect.walk",
+                  "compare"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 9,
+                  "classes": 0,
+                  "functions": 4,
+                  "loops": 3
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 9,
+                "classes": 0,
+                "functions": 4,
+                "loops": 3
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/grammars.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 0,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/history.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 2,
+                "modified_names": [
+                  "migrate_records",
+                  "timeline"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 2,
+                  "classes": 0,
+                  "functions": 3,
+                  "loops": 2
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 2,
+                  "classes": 0,
+                  "functions": 3,
+                  "loops": 2
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 0,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/report.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "build_report"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 4,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 9
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 2,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 2
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 2,
+                "classes": 0,
+                "functions": 0,
+                "loops": 7
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/structural_nodes.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 0,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/unified_ast.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 2,
+                "added_names": [
+                  "compare",
+                  "observe"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 4,
+                  "classes": 0,
+                  "functions": 2,
+                  "loops": 1
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 4,
+                "classes": 0,
+                "functions": 2,
+                "loops": 1
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/generate_change_dashboard.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 1,
+                "added_names": [
+                  "generate.table"
+                ],
+                "modified": 1,
+                "modified_names": [
+                  "generate"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 0,
+                  "functions": 3,
+                  "loops": 2
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 0,
+                  "functions": 2,
+                  "loops": 1
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 1,
+                "loops": 1
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_change_analysis_history.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "HistoryTests"
+                ],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "HistoryTests.test_timeline_push_only"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 1,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 1,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 0,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_change_analysis_report.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "ReportTests"
+                ],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "ReportTests.test_push_only"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 1,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 1,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 0,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_acceptance.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "UnifiedAstAcceptanceTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 3,
+                "added_names": [
+                  "UnifiedAstAcceptanceTests.test_control_structure_delta",
+                  "UnifiedAstAcceptanceTests.test_no_change",
+                  "UnifiedAstAcceptanceTests.test_rename"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 3,
+                  "loops": 3
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 1,
+                "functions": 3,
+                "loops": 3
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_definitions.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "DefinitionComparisonTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 10,
+                "added_names": [
+                  "DefinitionComparisonTests.test_class_method",
+                  "DefinitionComparisonTests.test_function_added",
+                  "DefinitionComparisonTests.test_function_body_modified",
+                  "DefinitionComparisonTests.test_function_removed",
+                  "DefinitionComparisonTests.test_nested_function",
+                  "DefinitionComparisonTests.test_no_change",
+                  "DefinitionComparisonTests.test_rename",
+                  "collect_definitions",
+                  "collect_definitions.walk",
+                  "compare_definitions"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 4,
+                  "classes": 1,
+                  "functions": 10,
+                  "loops": 2
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 4,
+                "classes": 1,
+                "functions": 10,
+                "loops": 2
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_evaluation.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "UnifiedAstEvaluationTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 4,
+                "added_names": [
+                  "UnifiedAstEvaluationTests.test_analysis_failure_is_not_zero",
+                  "UnifiedAstEvaluationTests.test_common_observations_match",
+                  "observe_python_ast",
+                  "observe_tree_sitter"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 3,
+                  "classes": 1,
+                  "functions": 4,
+                  "loops": 2
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 3,
+                "classes": 1,
+                "functions": 4,
+                "loops": 2
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_grammars.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "GrammarIntegrationTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 2,
+                "added_names": [
+                  "GrammarIntegrationTests.test_grammar_and_node_configuration",
+                  "GrammarIntegrationTests.test_python_observation"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 2,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 1,
+                "functions": 2,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_integration.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "UnifiedAstIntegrationTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 3,
+                "added_names": [
+                  "UnifiedAstIntegrationTests.commit",
+                  "UnifiedAstIntegrationTests.setUp",
+                  "UnifiedAstIntegrationTests.test_c_function_body_change"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 3,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 1,
+                "functions": 3,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_migration.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "UnifiedAstMigrationTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 2,
+                "added_names": [
+                  "UnifiedAstMigrationTests.test_failed_observation_is_not_aggregated",
+                  "UnifiedAstMigrationTests.test_legacy_record_remains_unobserved"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 2,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 1,
+                "functions": 2,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_multilanguage.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "MultilanguageAstTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 3,
+                "added_names": [
+                  "MultilanguageAstTests.test_failure_is_not_zero",
+                  "MultilanguageAstTests.test_samples",
+                  "observe"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 3,
+                  "classes": 1,
+                  "functions": 3,
+                  "loops": 2
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 3,
+                "classes": 1,
+                "functions": 3,
+                "loops": 2
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_multilanguage_changes.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "MultilanguageChangeTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 2,
+                "added_names": [
+                  "MultilanguageChangeTests.test_definition_changes",
+                  "collect"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 9,
+                  "classes": 1,
+                  "functions": 2,
+                  "loops": 4
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 9,
+                "classes": 1,
+                "functions": 2,
+                "loops": 4
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_parity.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "UnifiedAstParityTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 4,
+                "added_names": [
+                  "UnifiedAstParityTests.test_definition_change_parity",
+                  "collect_python_definitions",
+                  "collect_python_definitions.walk",
+                  "compare_python_definitions"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 2,
+                  "classes": 1,
+                  "functions": 4,
+                  "loops": 3
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 2,
+                "classes": 1,
+                "functions": 4,
+                "loops": 3
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_perl_powershell.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "PerlPowerShellTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 4,
+                "added_names": [
+                  "PerlPowerShellTests.test_failure_is_not_zero",
+                  "PerlPowerShellTests.test_function_and_branch",
+                  "PerlPowerShellTests.test_function_change",
+                  "observe"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 3,
+                  "classes": 1,
+                  "functions": 4,
+                  "loops": 3
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 3,
+                "classes": 1,
+                "functions": 4,
+                "loops": 3
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_perl_powershell_definitions.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "PerlPowerShellDefinitionTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 3,
+                "added_names": [
+                  "PerlPowerShellDefinitionTests.test_definition_changes",
+                  "PerlPowerShellDefinitionTests.test_failure_is_not_zero",
+                  "collect"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 5,
+                  "classes": 1,
+                  "functions": 3,
+                  "loops": 2
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 5,
+                "classes": 1,
+                "functions": 3,
+                "loops": 2
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_scope_loops.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "ScopeLoopTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 6,
+                "added_names": [
+                  "ScopeLoopTests.test_loop_delta",
+                  "ScopeLoopTests.test_scoped_methods",
+                  "count_loops",
+                  "nodes",
+                  "scoped_methods",
+                  "scoped_methods.walk"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 9,
+                  "classes": 1,
+                  "functions": 6,
+                  "loops": 4
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 9,
+                "classes": 1,
+                "functions": 6,
+                "loops": 4
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_unified_ast_status.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "UnifiedAstStatusTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 4,
+                "added_names": [
+                  "UnifiedAstStatusTests.test_comparison_failure_has_no_delta",
+                  "UnifiedAstStatusTests.test_empty_source_is_success_with_zero",
+                  "UnifiedAstStatusTests.test_invalid_source_is_failed_without_metrics",
+                  "UnifiedAstStatusTests.test_valid_zero_delta"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 4,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 1,
+                "functions": 4,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        }
+      }
+    },
     "push:748955b0ebd861326b6e69a4aee72251fad55b6ae929c16ddd14287a7584a726": {
       "analysis_version": 2,
       "ast_changes": {
@@ -548,17 +2344,6 @@
         }
       },
       "base_sha": "ce5a5aa920c07dc96896ac4323b940b9c0fbe7d8",
-      "change_assessment": {
-        "components": {
-          "git": 50,
-          "languages": 0,
-          "python_ast": 25
-        },
-        "insufficient_change_candidate": false,
-        "level": "large",
-        "score": 75,
-        "scoring_version": 1
-      },
       "commit_timestamp": "2026-12-31T15:54:12+09:00",
       "comparison": "direct",
       "diff": {
@@ -696,17 +2481,6 @@
         }
       },
       "base_sha": "b6c6fe06dacf52782a72b73c9964f2fa5106b338",
-      "change_assessment": {
-        "components": {
-          "git": 3,
-          "languages": 2,
-          "python_ast": 0
-        },
-        "insufficient_change_candidate": true,
-        "level": "small",
-        "score": 5,
-        "scoring_version": 1
-      },
       "commit_timestamp": "2026-12-31T18:12:05+09:00",
       "comparison": "direct",
       "diff": {
@@ -806,17 +2580,6 @@
         }
       },
       "base_sha": "3f7080e45fb1b5d8d169ba3d2ddea0d761558597",
-      "change_assessment": {
-        "components": {
-          "git": 50,
-          "languages": 8,
-          "python_ast": 25
-        },
-        "insufficient_change_candidate": false,
-        "level": "large",
-        "score": 83,
-        "scoring_version": 1
-      },
       "commit_timestamp": "2027-01-01T01:41:41+09:00",
       "comparison": "direct",
       "diff": {
@@ -944,28 +2707,31 @@
       "repository": "nkym-h/standard"
     }
   },
-  "schema_version": 2,
+  "schema_version": 3,
   "timeline": [
     {
       "additions": 997,
       "deletions": 0,
       "event_id": "push:748955b0ebd861326b6e69a4aee72251fad55b6ae929c16ddd14287a7584a726",
-      "score": 75,
       "timestamp": "2026-12-31T15:54:12+09:00"
     },
     {
       "additions": 1,
       "deletions": 0,
       "event_id": "push:b05c39ae8295cc86662253f6d31039cbcb6bc62ee5e06e72be3a406e74925f95",
-      "score": 5,
       "timestamp": "2026-12-31T18:12:05+09:00"
     },
     {
       "additions": 165,
       "deletions": 0,
       "event_id": "push:d514a29917d9ddafc424c13d695d09ce8f6e249fc9b681116809cd777b4a8e27",
-      "score": 83,
       "timestamp": "2027-01-01T01:41:41+09:00"
+    },
+    {
+      "additions": 1411,
+      "deletions": 35,
+      "event_id": "push:53e4f12ededaf8f105d333a755136d3a85b6fa387e193552618378e044a4901b",
+      "timestamp": "2027-01-01T03:05:48+09:00"
     }
   ]
 }

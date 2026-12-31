@@ -3,35 +3,85 @@
     "2026-12-31": {
       "events": 2,
       "additions": 998,
-      "deletions": 0,
-      "score_total": 80
+      "deletions": 0
     },
     "2027-01-01": {
-      "events": 1,
-      "additions": 165,
-      "deletions": 0,
-      "score_total": 83
+      "events": 2,
+      "additions": 1576,
+      "deletions": 35
     }
   },
   "monthly": {
     "2026-12": {
       "events": 2,
       "additions": 998,
-      "deletions": 0,
-      "score_total": 80
+      "deletions": 0
     },
     "2027-01": {
-      "events": 1,
-      "additions": 165,
-      "deletions": 0,
-      "score_total": 83
+      "events": 2,
+      "additions": 1576,
+      "deletions": 35
     }
   },
-  "score_distribution": {
-    "none": 0,
-    "small": 1,
-    "medium": 0,
-    "large": 2,
-    "unknown": 0
+  "languages": {
+    "asciidoc": {
+      "files_analyzed": 1,
+      "added": 4,
+      "removed": 0,
+      "modified": 0
+    },
+    "yaml": {
+      "files_analyzed": 2,
+      "added": 1,
+      "removed": 3,
+      "modified": 1
+    }
+  },
+  "structural": {
+    "success": 23,
+    "failed": 0,
+    "unsupported": 0,
+    "unobserved": 3,
+    "common": {
+      "branches": 60,
+      "classes": 13,
+      "functions": 58,
+      "loops": 38
+    },
+    "definitions": {
+      "functions": {
+        "added": 58,
+        "removed": 0,
+        "modified": 8
+      },
+      "classes": {
+        "added": 13,
+        "removed": 0,
+        "modified": 2
+      }
+    },
+    "languages": {
+      "python": {
+        "common": {
+          "branches": 60,
+          "classes": 13,
+          "functions": 58,
+          "loops": 38
+        },
+        "definitions": {
+          "functions": {
+            "added": 58,
+            "removed": 0,
+            "modified": 8
+          },
+          "classes": {
+            "added": 13,
+            "removed": 0,
+            "modified": 2
+          }
+        },
+        "language_specific": {}
+      }
+    }
   }
 }
