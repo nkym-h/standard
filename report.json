@@ -6,9 +6,9 @@
       "deletions": 0
     },
     "2027-01-01": {
-      "events": 3,
-      "additions": 1765,
-      "deletions": 35
+      "events": 4,
+      "additions": 1865,
+      "deletions": 36
     }
   },
   "monthly": {
@@ -18,9 +18,9 @@
       "deletions": 0
     },
     "2027-01": {
-      "events": 3,
-      "additions": 1765,
-      "deletions": 35
+      "events": 4,
+      "additions": 1865,
+      "deletions": 36
     }
   },
   "languages": {
@@ -38,24 +38,24 @@
     }
   },
   "structural": {
-    "success": 26,
+    "success": 29,
     "failed": 0,
     "unsupported": 0,
     "unobserved": 3,
     "common": {
-      "branches": 62,
-      "classes": 14,
-      "functions": 60,
-      "loops": 41
+      "branches": 63,
+      "classes": 15,
+      "functions": 63,
+      "loops": 42
     },
     "definitions": {
       "functions": {
-        "added": 60,
+        "added": 63,
         "removed": 0,
-        "modified": 10
+        "modified": 11
       },
       "classes": {
-        "added": 14,
+        "added": 15,
         "removed": 0,
         "modified": 2
       }
@@ -63,19 +63,19 @@
     "languages": {
       "python": {
         "common": {
-          "branches": 62,
-          "classes": 14,
-          "functions": 60,
-          "loops": 41
+          "branches": 63,
+          "classes": 15,
+          "functions": 63,
+          "loops": 42
         },
         "definitions": {
           "functions": {
-            "added": 60,
+            "added": 63,
             "removed": 0,
-            "modified": 10
+            "modified": 11
           },
           "classes": {
-            "added": 14,
+            "added": 15,
             "removed": 0,
             "modified": 2
           }
@@ -92,7 +92,7 @@
       "old_path": null,
       "additions": 74,
       "deletions": 0,
-      "language": null,
+      "language": "yaml",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -104,7 +104,7 @@
       "old_path": null,
       "additions": 47,
       "deletions": 0,
-      "language": null,
+      "language": "asciidoc",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -116,7 +116,7 @@
       "old_path": null,
       "additions": 560,
       "deletions": 0,
-      "language": null,
+      "language": "python",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -128,7 +128,7 @@
       "old_path": null,
       "additions": 316,
       "deletions": 0,
-      "language": null,
+      "language": "python",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -140,7 +140,7 @@
       "old_path": null,
       "additions": 1,
       "deletions": 0,
-      "language": null,
+      "language": "yaml",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -152,7 +152,7 @@
       "old_path": null,
       "additions": 22,
       "deletions": 0,
-      "language": null,
+      "language": "asciidoc",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -164,7 +164,7 @@
       "old_path": null,
       "additions": 5,
       "deletions": 0,
-      "language": null,
+      "language": "unknown",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -176,7 +176,7 @@
       "old_path": null,
       "additions": 24,
       "deletions": 0,
-      "language": null,
+      "language": "python",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -188,7 +188,7 @@
       "old_path": null,
       "additions": 30,
       "deletions": 0,
-      "language": null,
+      "language": "python",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -200,7 +200,7 @@
       "old_path": null,
       "additions": 24,
       "deletions": 0,
-      "language": null,
+      "language": "python",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -212,7 +212,7 @@
       "old_path": null,
       "additions": 30,
       "deletions": 0,
-      "language": null,
+      "language": "python",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -224,7 +224,7 @@
       "old_path": null,
       "additions": 30,
       "deletions": 0,
-      "language": null,
+      "language": "python",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -236,7 +236,7 @@
       "old_path": null,
       "additions": 1,
       "deletions": 7,
-      "language": null,
+      "language": "yaml",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -248,7 +248,7 @@
       "old_path": null,
       "additions": 3,
       "deletions": 0,
-      "language": null,
+      "language": "unknown",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -1759,7 +1759,7 @@
       "old_path": null,
       "additions": 15,
       "deletions": 0,
-      "language": null,
+      "language": "asciidoc",
       "status": "unobserved",
       "common": null,
       "language_specific": null
@@ -1947,6 +1947,195 @@
             "classes": 1,
             "functions": 2,
             "loops": 0
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:f60ff662f0e02b6421588635c054cb181d6e628c00ccf745c11290dad6d1cdb9",
+      "timestamp": "2027-01-01T03:24:06+09:00",
+      "path": "scripts/change_analysis/file_types.py",
+      "old_path": null,
+      "additions": 44,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 1,
+            "added_names": [
+              "identify"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 0,
+              "classes": 0,
+              "functions": 1,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 0,
+              "classes": 0,
+              "functions": 0,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 0,
+            "classes": 0,
+            "functions": 1,
+            "loops": 0
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:f60ff662f0e02b6421588635c054cb181d6e628c00ccf745c11290dad6d1cdb9",
+      "timestamp": "2027-01-01T03:24:06+09:00",
+      "path": "scripts/change_analysis/report.py",
+      "old_path": null,
+      "additions": 3,
+      "deletions": 1,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 0,
+            "added_names": [],
+            "modified": 1,
+            "modified_names": [
+              "build_report"
+            ],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 5,
+              "classes": 0,
+              "functions": 1,
+              "loops": 11
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 5,
+              "classes": 0,
+              "functions": 1,
+              "loops": 11
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 0,
+            "classes": 0,
+            "functions": 0,
+            "loops": 0
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:f60ff662f0e02b6421588635c054cb181d6e628c00ccf745c11290dad6d1cdb9",
+      "timestamp": "2027-01-01T03:24:06+09:00",
+      "path": "tests/test_change_analysis_file_types.py",
+      "old_path": null,
+      "additions": 53,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "FileTypeTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 2,
+            "added_names": [
+              "FileTypeTests.test_identify",
+              "FileTypeTests.test_unobserved_file_keeps_format"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 1,
+              "classes": 1,
+              "functions": 2,
+              "loops": 1
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 0,
+              "classes": 0,
+              "functions": 0,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 1,
+            "classes": 1,
+            "functions": 2,
+            "loops": 1
           },
           "status": "success"
         }

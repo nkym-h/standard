@@ -1,21 +1,21 @@
 {
   "aggregate": {
-    "additions": 2763,
+    "additions": 2863,
     "ast_changes": {
       "classes": {
-        "added": 16,
+        "added": 17,
         "modified": 2,
         "removed": 0
       },
       "functions": {
-        "added": 88,
-        "modified": 10,
+        "added": 91,
+        "modified": 11,
         "removed": 0
       }
     },
     "basis": "push",
-    "deletions": 35,
-    "files_changed": 41,
+    "deletions": 36,
+    "files_changed": 44,
     "language_metrics": {
       "asciidoc": {
         "added": 5,
@@ -33,17 +33,17 @@
       }
     },
     "pull_request_event_count": 3,
-    "push_event_count": 5,
+    "push_event_count": 6,
     "python_ast": {
-      "ast_nodes": 19619,
-      "classes": 18,
-      "decision_points": 425,
-      "files_analyzed": 33,
-      "functions": 123,
-      "imports": 145,
+      "ast_nodes": 20689,
+      "classes": 19,
+      "decision_points": 451,
+      "files_analyzed": 36,
+      "functions": 127,
+      "imports": 151,
       "syntax_errors": 0
     },
-    "python_files_changed": 33
+    "python_files_changed": 36
   },
   "records": {
     "pull_request:0b030fb6502edd47354b08c91fb902ec91b11a8f85062ed1a34644a39d9a2faf": {
@@ -3012,6 +3012,296 @@
       },
       "ref": "refs/heads/main",
       "repository": "nkym-h/standard"
+    },
+    "push:f60ff662f0e02b6421588635c054cb181d6e628c00ccf745c11290dad6d1cdb9": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 1,
+          "added_names": [
+            "FileTypeTests"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 3,
+          "added_names": [
+            "FileTypeTests.test_identify",
+            "FileTypeTests.test_unobserved_file_keeps_format",
+            "identify"
+          ],
+          "modified": 1,
+          "modified_names": [
+            "build_report"
+          ],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "54ba8e830d5a0c33dac6800ce11223d60a81c956",
+      "commit_timestamp": "2027-01-01T03:24:06+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 100,
+        "binary_files": 0,
+        "deletions": 1,
+        "files": [
+          {
+            "additions": 44,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/file_types.py",
+            "renamed": false
+          },
+          {
+            "additions": 3,
+            "binary": false,
+            "deletions": 1,
+            "old_path": null,
+            "path": "scripts/change_analysis/report.py",
+            "renamed": false
+          },
+          {
+            "additions": 53,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_change_analysis_file_types.py",
+            "renamed": false
+          }
+        ],
+        "files_changed": 3,
+        "python_files_changed": 3
+      },
+      "event_id": "push:f60ff662f0e02b6421588635c054cb181d6e628c00ccf745c11290dad6d1cdb9",
+      "event_type": "push",
+      "head_sha": "d342c14d980b899c0776c7fef55d42791596ae73",
+      "language_metrics": {},
+      "merge_commit_sha": null,
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 1070,
+        "changes": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "FileTypeTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 3,
+            "added_names": [
+              "FileTypeTests.test_identify",
+              "FileTypeTests.test_unobserved_file_keeps_format",
+              "identify"
+            ],
+            "modified": 1,
+            "modified_names": [
+              "build_report"
+            ],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 1,
+        "decision_points": 26,
+        "diagnostics": [],
+        "files_analyzed": 3,
+        "functions": 4,
+        "imports": 6,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "54ba8e830d5a0c33dac6800ce11223d60a81c956",
+        "comparison": "direct",
+        "head": "d342c14d980b899c0776c7fef55d42791596ae73"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard",
+      "structural_observations": {
+        "scripts/change_analysis/file_types.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 1,
+                "added_names": [
+                  "identify"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 1,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/report.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "build_report"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 5,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 11
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 5,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 11
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 0,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_change_analysis_file_types.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "FileTypeTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 2,
+                "added_names": [
+                  "FileTypeTests.test_identify",
+                  "FileTypeTests.test_unobserved_file_keeps_format"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 2,
+                  "loops": 1
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 1,
+                "functions": 2,
+                "loops": 1
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        }
+      }
     }
   },
   "schema_version": 3,
@@ -3045,6 +3335,12 @@
       "deletions": 0,
       "event_id": "push:6b888a161504fd8c3a99673c499a433e255c2374fa83ddad1ecc86a15cf9b678",
       "timestamp": "2027-01-01T03:17:46+09:00"
+    },
+    {
+      "additions": 100,
+      "deletions": 1,
+      "event_id": "push:f60ff662f0e02b6421588635c054cb181d6e628c00ccf745c11290dad6d1cdb9",
+      "timestamp": "2027-01-01T03:24:06+09:00"
     }
   ]
 }
