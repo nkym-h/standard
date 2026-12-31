@@ -2,6 +2,8 @@
 
 from collections import defaultdict
 
+from .file_types import identify
+
 
 def build_report(data):
     daily = defaultdict(lambda: {"events": 0, "additions": 0, "deletions": 0})
@@ -110,7 +112,7 @@ def build_report(data):
                 "old_path": changed_file.get("old_path"),
                 "additions": changed_file.get("additions", 0),
                 "deletions": changed_file.get("deletions", 0),
-                "language": observation.get("language") if observation else None,
+                "language": observation.get("language") if observation else identify(path),
                 "status": observation.get("status") if observation else "unobserved",
                 "common": observation.get("common") if observation else None,
                 "language_specific": (
