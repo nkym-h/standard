@@ -50,6 +50,7 @@ jobs:
 
       - name: Analyze and upsert event data
         env:
+          PYTHONPATH: ${{ github.workspace }}
           DATA_DIR: ${{ steps.data.outputs.data_dir }}
         run: |
           python3 scripts/analyze_changes.py \
