@@ -28,6 +28,9 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install change analysis dependencies
+        run: python3 -m pip install -r requirements-change-analysis.txt
+
       - name: Prepare analysis-data branch worktree
         id: data
         shell: bash
