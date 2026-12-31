@@ -6,8 +6,8 @@
       "deletions": 0
     },
     "2027-01-01": {
-      "events": 4,
-      "additions": 1865,
+      "events": 5,
+      "additions": 2093,
       "deletions": 36
     }
   },
@@ -18,15 +18,15 @@
       "deletions": 0
     },
     "2027-01": {
-      "events": 4,
-      "additions": 1865,
+      "events": 5,
+      "additions": 2093,
       "deletions": 36
     }
   },
   "languages": {
     "asciidoc": {
-      "files_analyzed": 2,
-      "added": 5,
+      "files_analyzed": 4,
+      "added": 34,
       "removed": 0,
       "modified": 0
     },
@@ -2140,6 +2140,30 @@
           "status": "success"
         }
       },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:7b263456cc7a5a3c1bce4354c0cb2fbf62758c96b1df145b760f60dfab7240cc",
+      "timestamp": "2027-01-01T03:45:51+09:00",
+      "path": "docs/design/change-analysis.adoc",
+      "old_path": null,
+      "additions": 117,
+      "deletions": 0,
+      "language": "asciidoc",
+      "status": "unobserved",
+      "common": null,
+      "language_specific": null
+    },
+    {
+      "event_id": "push:7b263456cc7a5a3c1bce4354c0cb2fbf62758c96b1df145b760f60dfab7240cc",
+      "timestamp": "2027-01-01T03:45:51+09:00",
+      "path": "docs/operations/change-analysis-setup.adoc",
+      "old_path": null,
+      "additions": 111,
+      "deletions": 0,
+      "language": "asciidoc",
+      "status": "unobserved",
+      "common": null,
       "language_specific": null
     }
   ]
