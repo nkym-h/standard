@@ -1,3 +1,12 @@
+## 変更観測ラベル
+
+PRには開発工程と作業種別のラベルをそれぞれ1つ設定してください。
+
+- 開発工程: `phase:design` / `phase:implementation` / `phase:unit-test` / `phase:integration-test` / `phase:system-test` / `phase:maintenance`
+- 作業種別: `type:feature` / `type:bugfix` / `type:refactor` / `type:documentation`
+
+ラベル未設定の場合、変更観測では`unclassified`として集計されます。
+
 ## 関連Issue
 
 Closes #番号

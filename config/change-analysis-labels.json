@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "labels": [
+    {
+      "name": "phase:design",
+      "color": "1D76DB",
+      "description": "Development phase: design"
+    },
+    {
+      "name": "phase:implementation",
+      "color": "1D76DB",
+      "description": "Development phase: implementation"
+    },
+    {
+      "name": "phase:integration-test",
+      "color": "1D76DB",
+      "description": "Development phase: integration-test"
+    },
+    {
+      "name": "phase:maintenance",
+      "color": "1D76DB",
+      "description": "Development phase: maintenance"
+    },
+    {
+      "name": "phase:system-test",
+      "color": "1D76DB",
+      "description": "Development phase: system-test"
+    },
+    {
+      "name": "phase:unit-test",
+      "color": "1D76DB",
+      "description": "Development phase: unit-test"
+    },
+    {
+      "name": "type:bugfix",
+      "color": "0E8A16",
+      "description": "Work type: bugfix"
+    },
+    {
+      "name": "type:documentation",
+      "color": "0E8A16",
+      "description": "Work type: documentation"
+    },
+    {
+      "name": "type:feature",
+      "color": "0E8A16",
+      "description": "Work type: feature"
+    },
+    {
+      "name": "type:refactor",
+      "color": "0E8A16",
+      "description": "Work type: refactor"
+    }
+  ]
+}
