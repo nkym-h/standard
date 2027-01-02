@@ -1,21 +1,21 @@
 {
   "aggregate": {
-    "additions": 3321,
+    "additions": 3386,
     "ast_changes": {
       "classes": {
-        "added": 18,
+        "added": 19,
         "modified": 2,
         "removed": 0
       },
       "functions": {
-        "added": 97,
-        "modified": 13,
+        "added": 106,
+        "modified": 15,
         "removed": 0
       }
     },
     "basis": "push",
-    "deletions": 36,
-    "files_changed": 54,
+    "deletions": 37,
+    "files_changed": 58,
     "language_metrics": {
       "asciidoc": {
         "added": 41,
@@ -33,17 +33,17 @@
       }
     },
     "pull_request_event_count": 3,
-    "push_event_count": 9,
+    "push_event_count": 10,
     "python_ast": {
-      "ast_nodes": 27467,
-      "classes": 20,
-      "decision_points": 644,
-      "files_analyzed": 41,
-      "functions": 153,
-      "imports": 192,
+      "ast_nodes": 29932,
+      "classes": 21,
+      "decision_points": 714,
+      "files_analyzed": 45,
+      "functions": 166,
+      "imports": 202,
       "syntax_errors": 0
     },
-    "python_files_changed": 41
+    "python_files_changed": 45
   },
   "records": {
     "pull_request:0b030fb6502edd47354b08c91fb902ec91b11a8f85062ed1a34644a39d9a2faf": {
@@ -3327,6 +3327,395 @@
       "repository": "nkym-h/standard",
       "structural_observations": {}
     },
+    "push:913a0bd89a47d8574565b41106ae4673230eb5cefec696c4186bc7a6c0b6440e": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 1,
+          "added_names": [
+            "ClassificationTests"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 9,
+          "added_names": [
+            "ClassificationTests.test_conflicting_labels",
+            "ClassificationTests.test_development",
+            "ClassificationTests.test_evaluation",
+            "ClassificationTests.test_missing_metadata",
+            "ClassificationTests.test_production",
+            "_label_value",
+            "build_report.summarize_by",
+            "classify",
+            "generate.summary_rows"
+          ],
+          "modified": 2,
+          "modified_names": [
+            "build_report",
+            "generate"
+          ],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "53d543bfb292abcfebab046056dcdd1d08de4868",
+      "commit_timestamp": "2027-01-03T01:13:52+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 65,
+        "binary_files": 0,
+        "deletions": 1,
+        "files": [
+          {
+            "additions": 16,
+            "binary": false,
+            "deletions": 1,
+            "old_path": null,
+            "path": "scripts/change_analysis/report.py",
+            "renamed": false
+          },
+          {
+            "additions": 19,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/work_classification.py",
+            "renamed": false
+          },
+          {
+            "additions": 9,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/generate_change_dashboard.py",
+            "renamed": false
+          },
+          {
+            "additions": 21,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_change_analysis_work_classification.py",
+            "renamed": false
+          }
+        ],
+        "files_changed": 4,
+        "python_files_changed": 4
+      },
+      "event_id": "push:913a0bd89a47d8574565b41106ae4673230eb5cefec696c4186bc7a6c0b6440e",
+      "event_type": "push",
+      "head_sha": "e6b46b397c546a5d15800cb8bf35966b36bf5399",
+      "language_metrics": {},
+      "merge_commit_sha": null,
+      "pr_metadata": {
+        "pull_request": {
+          "labels": [],
+          "merge_commit_sha": "e6b46b397c546a5d15800cb8bf35966b36bf5399",
+          "merged_at": "2027-01-02T16:13:52Z",
+          "number": 24,
+          "source_branch": "feature/change-analysis-phase-stage",
+          "target_branch": "main",
+          "title": "feat: aggregate change observations by phase and release stage"
+        },
+        "status": "success"
+      },
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 2465,
+        "changes": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "ClassificationTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 9,
+            "added_names": [
+              "ClassificationTests.test_conflicting_labels",
+              "ClassificationTests.test_development",
+              "ClassificationTests.test_evaluation",
+              "ClassificationTests.test_missing_metadata",
+              "ClassificationTests.test_production",
+              "_label_value",
+              "build_report.summarize_by",
+              "classify",
+              "generate.summary_rows"
+            ],
+            "modified": 2,
+            "modified_names": [
+              "build_report",
+              "generate"
+            ],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 1,
+        "decision_points": 70,
+        "diagnostics": [],
+        "files_analyzed": 4,
+        "functions": 13,
+        "imports": 10,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "53d543bfb292abcfebab046056dcdd1d08de4868",
+        "comparison": "direct",
+        "head": "e6b46b397c546a5d15800cb8bf35966b36bf5399"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard",
+      "structural_observations": {
+        "scripts/change_analysis/report.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 1,
+                "added_names": [
+                  "build_report.summarize_by"
+                ],
+                "modified": 1,
+                "modified_names": [
+                  "build_report"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 6,
+                  "classes": 0,
+                  "functions": 2,
+                  "loops": 14
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 6,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 12
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 1,
+                "loops": 2
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/work_classification.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 2,
+                "added_names": [
+                  "_label_value",
+                  "classify"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 2,
+                  "classes": 0,
+                  "functions": 2,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 2,
+                "classes": 0,
+                "functions": 2,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/generate_change_dashboard.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 1,
+                "added_names": [
+                  "generate.summary_rows"
+                ],
+                "modified": 1,
+                "modified_names": [
+                  "generate"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 0,
+                  "functions": 4,
+                  "loops": 3
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 0,
+                  "functions": 3,
+                  "loops": 3
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 1,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_change_analysis_work_classification.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "ClassificationTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 5,
+                "added_names": [
+                  "ClassificationTests.test_conflicting_labels",
+                  "ClassificationTests.test_development",
+                  "ClassificationTests.test_evaluation",
+                  "ClassificationTests.test_missing_metadata",
+                  "ClassificationTests.test_production"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 5,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 1,
+                "functions": 5,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        }
+      }
+    },
     "push:b05c39ae8295cc86662253f6d31039cbcb6bc62ee5e06e72be3a406e74925f95": {
       "analysis_version": 2,
       "ast_changes": {
@@ -4019,6 +4408,12 @@
       "deletions": 0,
       "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
       "timestamp": "2027-01-02T20:18:51+09:00"
+    },
+    {
+      "additions": 65,
+      "deletions": 1,
+      "event_id": "push:913a0bd89a47d8574565b41106ae4673230eb5cefec696c4186bc7a6c0b6440e",
+      "timestamp": "2027-01-03T01:13:52+09:00"
     }
   ]
 }
