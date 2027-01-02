@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: read
 
 concurrency:
   group: change-analysis-${{ github.repository }}-analysis-data
@@ -46,6 +47,7 @@ jobs:
         env:
           PYTHONPATH: ${{ github.workspace }}
           DATA_DIR: ${{ steps.data.outputs.data_dir }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 scripts/analyze_changes.py \
             --event-name "$GITHUB_EVENT_NAME" \
