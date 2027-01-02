@@ -3,6 +3,7 @@
 from collections import defaultdict
 
 from .file_types import identify
+from .work_classification import classify
 
 
 def build_report(data):
@@ -136,9 +137,20 @@ def build_report(data):
             continue
         metadata = record.get("pr_metadata") or {}
         pr = metadata.get("pull_request") or {}
+        classification = classify(pr)
         diff = record.get("diff") or {}
-        pull_requests.append({"event_id": record.get("event_id"), "timestamp": record.get("commit_timestamp"), "status": metadata.get("status", "unobserved"), "number": pr.get("number"), "title": pr.get("title"), "source_branch": pr.get("source_branch"), "target_branch": pr.get("target_branch"), "merged_at": pr.get("merged_at"), "merge_commit_sha": pr.get("merge_commit_sha"), "labels": pr.get("labels", []), "files_changed": diff.get("files_changed", 0), "additions": diff.get("additions", 0), "deletions": diff.get("deletions", 0)})
+        pull_requests.append({"event_id": record.get("event_id"), "timestamp": record.get("commit_timestamp"), "status": metadata.get("status", "unobserved"), "number": pr.get("number"), "title": pr.get("title"), "source_branch": pr.get("source_branch"), "target_branch": pr.get("target_branch"), "merged_at": pr.get("merged_at"), "merge_commit_sha": pr.get("merge_commit_sha"), "labels": pr.get("labels", []), **classification, "files_changed": diff.get("files_changed", 0), "additions": diff.get("additions", 0), "deletions": diff.get("deletions", 0)})
     pull_requests.sort(key=lambda item: (item["timestamp"] is None, item["timestamp"] or "", item["event_id"] or ""))
+
+    def summarize_by(field):
+        result = {}
+        for item in pull_requests:
+            key = item.get(field) or "unclassified"
+            bucket = result.setdefault(key, {"events": 0, "files_changed": 0, "additions": 0, "deletions": 0})
+            bucket["events"] += 1
+            for metric in ("files_changed", "additions", "deletions"):
+                bucket[metric] += item[metric]
+        return dict(sorted(result.items()))
 
     return {
         "daily": dict(sorted(daily.items())),
@@ -147,4 +159,7 @@ def build_report(data):
         "structural": structural,
         "files": file_observations,
         "pull_requests": pull_requests,
+        "development_phases": summarize_by("development_phase"),
+        "release_stages": summarize_by("release_stage"),
+        "work_types": summarize_by("work_type"),
     }

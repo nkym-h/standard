@@ -91,6 +91,9 @@ def generate(source, destination):
 
     pr_rows = [(item["timestamp"] or "-", item["number"] if item["number"] is not None else "-", item["title"] or "-", item["source_branch"] or "-", item["target_branch"] or "-", item["status"], item["files_changed"], item["additions"], item["deletions"]) for item in report["pull_requests"]]
 
+    def summary_rows(key):
+        return [(name, values["events"], values["files_changed"], values["additions"], values["deletions"]) for name, values in report[key].items()]
+
     page = (
         "<!doctype html><html lang='ja'><meta charset='utf-8'>"
         "<title>変更観測ダッシュボード</title>"
@@ -107,6 +110,12 @@ def generate(source, destination):
         + table(("言語", "項目", "増減"), language_structural_rows)
         + "<h2>解析状態</h2>"
         + table(("状態", "件数"), status_rows)
+        + "<h2>開発工程別観測値</h2>"
+        + table(("工程", "Push", "変更ファイル", "追加行", "削除行"), summary_rows("development_phases"))
+        + "<h2>リリース段階別観測値</h2>"
+        + table(("段階", "Push", "変更ファイル", "追加行", "削除行"), summary_rows("release_stages"))
+        + "<h2>作業種別観測値</h2>"
+        + table(("作業種別", "Push", "変更ファイル", "追加行", "削除行"), summary_rows("work_types"))
         + "<h2>PR・マージ単位の観測値</h2>"
         + table(("日時", "PR番号", "作業内容", "作業ブランチ", "マージ先", "取得状態", "変更ファイル", "追加行", "削除行"), pr_rows)
         + "<h2>Push・ファイル別観測値</h2>"
