@@ -16,8 +16,8 @@
       "deletions": 0
     },
     "2027-01-03": {
-      "events": 1,
-      "additions": 65,
+      "events": 2,
+      "additions": 234,
       "deletions": 1
     }
   },
@@ -28,15 +28,27 @@
       "deletions": 0
     },
     "2027-01": {
-      "events": 8,
-      "additions": 2388,
+      "events": 9,
+      "additions": 2557,
       "deletions": 37
     }
   },
   "languages": {
     "asciidoc": {
-      "files_analyzed": 6,
-      "added": 41,
+      "files_analyzed": 7,
+      "added": 48,
+      "removed": 0,
+      "modified": 0
+    },
+    "json": {
+      "files_analyzed": 1,
+      "added": 31,
+      "removed": 0,
+      "modified": 0
+    },
+    "markdown": {
+      "files_analyzed": 1,
+      "added": 1,
       "removed": 0,
       "modified": 0
     },
@@ -48,24 +60,24 @@
     }
   },
   "structural": {
-    "success": 38,
+    "success": 40,
     "failed": 0,
     "unsupported": 0,
     "unobserved": 3,
     "common": {
-      "branches": 74,
-      "classes": 17,
-      "functions": 78,
-      "loops": 45
+      "branches": 77,
+      "classes": 18,
+      "functions": 83,
+      "loops": 46
     },
     "definitions": {
       "functions": {
-        "added": 78,
+        "added": 83,
         "removed": 0,
         "modified": 16
       },
       "classes": {
-        "added": 17,
+        "added": 18,
         "removed": 0,
         "modified": 2
       }
@@ -73,19 +85,19 @@
     "languages": {
       "python": {
         "common": {
-          "branches": 74,
-          "classes": 17,
-          "functions": 78,
-          "loops": 45
+          "branches": 77,
+          "classes": 18,
+          "functions": 83,
+          "loops": 46
         },
         "definitions": {
           "functions": {
-            "added": 78,
+            "added": 83,
             "removed": 0,
             "modified": 16
           },
           "classes": {
-            "added": 17,
+            "added": 18,
             "removed": 0,
             "modified": 2
           }
@@ -2786,6 +2798,171 @@
         }
       },
       "language_specific": null
+    },
+    {
+      "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
+      "timestamp": "2027-01-03T01:24:18+09:00",
+      "path": ".github/pull_request_template.md",
+      "old_path": null,
+      "additions": 9,
+      "deletions": 0,
+      "language": "markdown",
+      "status": "unobserved",
+      "common": null,
+      "language_specific": null
+    },
+    {
+      "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
+      "timestamp": "2027-01-03T01:24:18+09:00",
+      "path": "config/change-analysis-labels.json",
+      "old_path": null,
+      "additions": 55,
+      "deletions": 0,
+      "language": "json",
+      "status": "unobserved",
+      "common": null,
+      "language_specific": null
+    },
+    {
+      "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
+      "timestamp": "2027-01-03T01:24:18+09:00",
+      "path": "docs/development/change-analysis-labels.adoc",
+      "old_path": null,
+      "additions": 46,
+      "deletions": 0,
+      "language": "asciidoc",
+      "status": "unobserved",
+      "common": null,
+      "language_specific": null
+    },
+    {
+      "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
+      "timestamp": "2027-01-03T01:24:18+09:00",
+      "path": "scripts/sync_change_analysis_labels.py",
+      "old_path": null,
+      "additions": 45,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 3,
+            "added_names": [
+              "main",
+              "run",
+              "sync"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 3,
+              "classes": 0,
+              "functions": 3,
+              "loops": 1
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 0,
+              "classes": 0,
+              "functions": 0,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 3,
+            "classes": 0,
+            "functions": 3,
+            "loops": 1
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
+      "timestamp": "2027-01-03T01:24:18+09:00",
+      "path": "tests/test_sync_change_analysis_labels.py",
+      "old_path": null,
+      "additions": 14,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "LabelSyncTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 2,
+            "added_names": [
+              "LabelSyncTests.test_dry_run",
+              "LabelSyncTests.test_existing_labels"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 0,
+              "classes": 1,
+              "functions": 2,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 0,
+              "classes": 0,
+              "functions": 0,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 0,
+            "classes": 1,
+            "functions": 2,
+            "loops": 0
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
     }
   ],
   "pull_requests": [
@@ -2968,21 +3145,39 @@
       "files_changed": 4,
       "additions": 65,
       "deletions": 1
+    },
+    {
+      "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
+      "timestamp": "2027-01-03T01:24:18+09:00",
+      "status": "success",
+      "number": 25,
+      "title": "feat: standardize change analysis PR labels",
+      "source_branch": "feature/change-analysis-pr-labels",
+      "target_branch": "main",
+      "merged_at": "2027-01-02T16:24:19Z",
+      "merge_commit_sha": "7f45bb70f968a7d03f2dc87ebcbd2810f386354c",
+      "labels": [],
+      "development_phase": null,
+      "work_type": null,
+      "release_stage": "production",
+      "files_changed": 5,
+      "additions": 169,
+      "deletions": 0
     }
   ],
   "development_phases": {
     "unclassified": {
-      "events": 10,
-      "files_changed": 58,
-      "additions": 3386,
+      "events": 11,
+      "files_changed": 63,
+      "additions": 3555,
       "deletions": 37
     }
   },
   "release_stages": {
     "production": {
-      "events": 2,
-      "files_changed": 10,
-      "additions": 234,
+      "events": 3,
+      "files_changed": 15,
+      "additions": 403,
       "deletions": 1
     },
     "unclassified": {
@@ -2994,9 +3189,9 @@
   },
   "work_types": {
     "unclassified": {
-      "events": 10,
-      "files_changed": 58,
-      "additions": 3386,
+      "events": 11,
+      "files_changed": 63,
+      "additions": 3555,
       "deletions": 37
     }
   }

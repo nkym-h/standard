@@ -1,26 +1,40 @@
 {
   "aggregate": {
-    "additions": 3386,
+    "additions": 3555,
     "ast_changes": {
       "classes": {
-        "added": 19,
+        "added": 20,
         "modified": 2,
         "removed": 0
       },
       "functions": {
-        "added": 106,
+        "added": 111,
         "modified": 15,
         "removed": 0
       }
     },
     "basis": "push",
     "deletions": 37,
-    "files_changed": 58,
+    "files_changed": 63,
     "language_metrics": {
       "asciidoc": {
-        "added": 41,
+        "added": 48,
         "diagnostics": [],
-        "files_analyzed": 6,
+        "files_analyzed": 7,
+        "modified": 0,
+        "removed": 0
+      },
+      "json": {
+        "added": 31,
+        "diagnostics": [],
+        "files_analyzed": 1,
+        "modified": 0,
+        "removed": 0
+      },
+      "markdown": {
+        "added": 1,
+        "diagnostics": [],
+        "files_analyzed": 1,
         "modified": 0,
         "removed": 0
       },
@@ -33,17 +47,17 @@
       }
     },
     "pull_request_event_count": 3,
-    "push_event_count": 10,
+    "push_event_count": 11,
     "python_ast": {
-      "ast_nodes": 29932,
-      "classes": 21,
-      "decision_points": 714,
-      "files_analyzed": 45,
-      "functions": 166,
-      "imports": 202,
+      "ast_nodes": 30363,
+      "classes": 22,
+      "decision_points": 724,
+      "files_analyzed": 47,
+      "functions": 171,
+      "imports": 210,
       "syntax_errors": 0
     },
-    "python_files_changed": 45
+    "python_files_changed": 47
   },
   "records": {
     "pull_request:0b030fb6502edd47354b08c91fb902ec91b11a8f85062ed1a34644a39d9a2faf": {
@@ -3716,6 +3730,294 @@
         }
       }
     },
+    "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 1,
+          "added_names": [
+            "LabelSyncTests"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 5,
+          "added_names": [
+            "LabelSyncTests.test_dry_run",
+            "LabelSyncTests.test_existing_labels",
+            "main",
+            "run",
+            "sync"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "e6b46b397c546a5d15800cb8bf35966b36bf5399",
+      "commit_timestamp": "2027-01-03T01:24:18+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 169,
+        "binary_files": 0,
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 9,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": ".github/pull_request_template.md",
+            "renamed": false
+          },
+          {
+            "additions": 55,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "config/change-analysis-labels.json",
+            "renamed": false
+          },
+          {
+            "additions": 46,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "docs/development/change-analysis-labels.adoc",
+            "renamed": false
+          },
+          {
+            "additions": 45,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/sync_change_analysis_labels.py",
+            "renamed": false
+          },
+          {
+            "additions": 14,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_sync_change_analysis_labels.py",
+            "renamed": false
+          }
+        ],
+        "files_changed": 5,
+        "python_files_changed": 2
+      },
+      "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
+      "event_type": "push",
+      "head_sha": "7f45bb70f968a7d03f2dc87ebcbd2810f386354c",
+      "language_metrics": {
+        "asciidoc": {
+          "added": 7,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        },
+        "json": {
+          "added": 31,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        },
+        "markdown": {
+          "added": 1,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        }
+      },
+      "merge_commit_sha": null,
+      "pr_metadata": {
+        "pull_request": {
+          "labels": [],
+          "merge_commit_sha": "7f45bb70f968a7d03f2dc87ebcbd2810f386354c",
+          "merged_at": "2027-01-02T16:24:19Z",
+          "number": 25,
+          "source_branch": "feature/change-analysis-pr-labels",
+          "target_branch": "main",
+          "title": "feat: standardize change analysis PR labels"
+        },
+        "status": "success"
+      },
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 431,
+        "changes": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "LabelSyncTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 5,
+            "added_names": [
+              "LabelSyncTests.test_dry_run",
+              "LabelSyncTests.test_existing_labels",
+              "main",
+              "run",
+              "sync"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 1,
+        "decision_points": 10,
+        "diagnostics": [],
+        "files_analyzed": 2,
+        "functions": 5,
+        "imports": 8,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "e6b46b397c546a5d15800cb8bf35966b36bf5399",
+        "comparison": "direct",
+        "head": "7f45bb70f968a7d03f2dc87ebcbd2810f386354c"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard",
+      "structural_observations": {
+        "scripts/sync_change_analysis_labels.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 3,
+                "added_names": [
+                  "main",
+                  "run",
+                  "sync"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 3,
+                  "classes": 0,
+                  "functions": 3,
+                  "loops": 1
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 3,
+                "classes": 0,
+                "functions": 3,
+                "loops": 1
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_sync_change_analysis_labels.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "LabelSyncTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 2,
+                "added_names": [
+                  "LabelSyncTests.test_dry_run",
+                  "LabelSyncTests.test_existing_labels"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 1,
+                  "functions": 2,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 1,
+                "functions": 2,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        }
+      }
+    },
     "push:b05c39ae8295cc86662253f6d31039cbcb6bc62ee5e06e72be3a406e74925f95": {
       "analysis_version": 2,
       "ast_changes": {
@@ -4414,6 +4716,12 @@
       "deletions": 1,
       "event_id": "push:913a0bd89a47d8574565b41106ae4673230eb5cefec696c4186bc7a6c0b6440e",
       "timestamp": "2027-01-03T01:13:52+09:00"
+    },
+    {
+      "additions": 169,
+      "deletions": 0,
+      "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
+      "timestamp": "2027-01-03T01:24:18+09:00"
     }
   ]
 }
