@@ -16,8 +16,8 @@
       "deletions": 0
     },
     "2027-01-03": {
-      "events": 3,
-      "additions": 238,
+      "events": 4,
+      "additions": 294,
       "deletions": 1
     }
   },
@@ -28,15 +28,15 @@
       "deletions": 0
     },
     "2027-01": {
-      "events": 10,
-      "additions": 2561,
+      "events": 11,
+      "additions": 2617,
       "deletions": 37
     }
   },
   "languages": {
     "asciidoc": {
-      "files_analyzed": 8,
-      "added": 49,
+      "files_analyzed": 10,
+      "added": 55,
       "removed": 0,
       "modified": 0
     },
@@ -2975,6 +2975,30 @@
       "status": "unobserved",
       "common": null,
       "language_specific": null
+    },
+    {
+      "event_id": "push:db419ad60d160c49d8d18ca6558d0e2034b3e6edba65838a43a1358b4d922a22",
+      "timestamp": "2027-01-03T01:45:36+09:00",
+      "path": "docs/design/change-analysis.adoc",
+      "old_path": null,
+      "additions": 26,
+      "deletions": 0,
+      "language": "asciidoc",
+      "status": "unobserved",
+      "common": null,
+      "language_specific": null
+    },
+    {
+      "event_id": "push:db419ad60d160c49d8d18ca6558d0e2034b3e6edba65838a43a1358b4d922a22",
+      "timestamp": "2027-01-03T01:45:36+09:00",
+      "path": "docs/operations/change-analysis-setup.adoc",
+      "old_path": null,
+      "additions": 30,
+      "deletions": 0,
+      "language": "asciidoc",
+      "status": "unobserved",
+      "common": null,
+      "language_specific": null
     }
   ],
   "pull_requests": [
@@ -3196,6 +3220,24 @@
       "files_changed": 1,
       "additions": 4,
       "deletions": 0
+    },
+    {
+      "event_id": "push:db419ad60d160c49d8d18ca6558d0e2034b3e6edba65838a43a1358b4d922a22",
+      "timestamp": "2027-01-03T01:45:36+09:00",
+      "status": "success",
+      "number": 27,
+      "title": "docs: document PR metadata and phase-stage observations",
+      "source_branch": "docs/update-change-analysis-observations",
+      "target_branch": "main",
+      "merged_at": "2027-01-02T16:45:37Z",
+      "merge_commit_sha": "e20dc204694c0464ab13f17135d81768848ff582",
+      "labels": [],
+      "development_phase": null,
+      "work_type": null,
+      "release_stage": "production",
+      "files_changed": 2,
+      "additions": 56,
+      "deletions": 0
     }
   ],
   "development_phases": {
@@ -3206,17 +3248,17 @@
       "deletions": 0
     },
     "unclassified": {
-      "events": 11,
-      "files_changed": 63,
-      "additions": 3555,
+      "events": 12,
+      "files_changed": 65,
+      "additions": 3611,
       "deletions": 37
     }
   },
   "release_stages": {
     "production": {
-      "events": 4,
-      "files_changed": 16,
-      "additions": 407,
+      "events": 5,
+      "files_changed": 18,
+      "additions": 463,
       "deletions": 1
     },
     "unclassified": {
@@ -3234,9 +3276,9 @@
       "deletions": 0
     },
     "unclassified": {
-      "events": 11,
-      "files_changed": 63,
-      "additions": 3555,
+      "events": 12,
+      "files_changed": 65,
+      "additions": 3611,
       "deletions": 37
     }
   }
