@@ -146,3 +146,33 @@ python3 scripts/analyze_changes.py --event-name push --event-file event.json --r
 ----
 python3 scripts/generate_change_dashboard.py /path/to/change-analysis.json /path/to/output
 ----
+
+== PRラベル運用
+
+PRには開発工程ラベルphase:*と作業種別ラベルtype:*を各1つ設定する。
+
+* 開発工程: design/implementation/unit-test/integration-test/system-test/maintenance
+* 作業種別: feature/bugfix/refactor/documentation
+* ラベル未設定はunclassifiedとして集計される。
+* ラベルはマージ前に設定する。
+
+== ラベル同期
+
+[source,bash]
+----
+python3 scripts/sync_change_analysis_labels.py --repository OWNER/REPO
+python3 scripts/sync_change_analysis_labels.py --repository OWNER/REPO --apply
+----
+
+既定はdry-run。--apply指定時のみ不足ラベルを作成する。
+
+== 最新ダッシュボード確認
+
+[source,bash]
+----
+git fetch origin analysis-data
+git show origin/analysis-data:dashboard.html > /tmp/change-analysis-dashboard.html
+python3 -m webbrowser file:///tmp/change-analysis-dashboard.html
+----
+
+PR・作業ブランチ・開発工程・リリース段階・作業種別・ファイル別観測値を確認する。

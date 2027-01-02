@@ -139,3 +139,29 @@ analysis-dataブランチ
 * generate_change_dashboard.py: JSONからレポートとHTMLを生成する。
 * configure_rulesets.py: 既定はdry-run。--applyで作成、--update-existingで既存設定の更新を許可する。
 * sync_standard.py: 既定はdry-run。--applyで適用、--overwriteで差分のあるファイルを上書きする。
+
+== PRメタデータ連携
+
+mainへのPushコミットSHAからGitHub APIでマージ済みPRを特定する。
+
+* PR番号・タイトル・作業ブランチ・マージ先を取得する。
+* マージコミットSHAの一致を確認する。
+* PR情報の取得状態はsuccess/not_found/failedで区別する。
+* PR情報が取得できなくてもGit・AST観測を継続する。
+* JSONスキーマv3を維持し、pr_metadataに保存する。
+
+== 工程・段階別集計
+
+* 開発工程: phase:*ラベルから分類する。
+* 作業種別: type:*ラベルから分類する。
+* リリース段階: PRマージ先ブランチから分類する。
+* 未設定・不明な値はunclassifiedとして集計する。
+* 工程・段階・作業種別は独立した集計軸とする。
+* 同一変更の環境間移送に関する重複排除は別途設計する。
+
+== PR・ファイル別ダッシュボード
+
+* PR番号・タイトル・作業ブランチを表示する。
+* PR単位の変更ファイル数・追加行数・削除行数を表示する。
+* ファイル単位のGit差分・共通AST観測値を表示する。
+* 工程別・リリース段階別・作業種別の集計を表示する。
