@@ -9,6 +9,11 @@
       "events": 6,
       "additions": 2154,
       "deletions": 36
+    },
+    "2027-01-02": {
+      "events": 1,
+      "additions": 169,
+      "deletions": 0
     }
   },
   "monthly": {
@@ -18,8 +23,8 @@
       "deletions": 0
     },
     "2027-01": {
-      "events": 6,
-      "additions": 2154,
+      "events": 7,
+      "additions": 2323,
       "deletions": 36
     }
   },
@@ -31,31 +36,31 @@
       "modified": 0
     },
     "yaml": {
-      "files_analyzed": 2,
-      "added": 1,
+      "files_analyzed": 3,
+      "added": 3,
       "removed": 3,
       "modified": 1
     }
   },
   "structural": {
-    "success": 29,
+    "success": 34,
     "failed": 0,
     "unsupported": 0,
     "unobserved": 3,
     "common": {
-      "branches": 63,
-      "classes": 15,
-      "functions": 63,
-      "loops": 42
+      "branches": 71,
+      "classes": 16,
+      "functions": 69,
+      "loops": 43
     },
     "definitions": {
       "functions": {
-        "added": 63,
+        "added": 69,
         "removed": 0,
-        "modified": 11
+        "modified": 14
       },
       "classes": {
-        "added": 15,
+        "added": 16,
         "removed": 0,
         "modified": 2
       }
@@ -63,19 +68,19 @@
     "languages": {
       "python": {
         "common": {
-          "branches": 63,
-          "classes": 15,
-          "functions": 63,
-          "loops": 42
+          "branches": 71,
+          "classes": 16,
+          "functions": 69,
+          "loops": 43
         },
         "definitions": {
           "functions": {
-            "added": 63,
+            "added": 69,
             "removed": 0,
-            "modified": 11
+            "modified": 14
           },
           "classes": {
-            "added": 15,
+            "added": 16,
             "removed": 0,
             "modified": 2
           }
@@ -2189,6 +2194,471 @@
       "status": "unobserved",
       "common": null,
       "language_specific": null
+    },
+    {
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "timestamp": "2027-01-02T20:18:51+09:00",
+      "path": ".github/workflows/change-analysis.yml",
+      "old_path": null,
+      "additions": 2,
+      "deletions": 0,
+      "language": "yaml",
+      "status": "unobserved",
+      "common": null,
+      "language_specific": null
+    },
+    {
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "timestamp": "2027-01-02T20:18:51+09:00",
+      "path": "scripts/analyze_changes.py",
+      "old_path": null,
+      "additions": 5,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 0,
+            "added_names": [],
+            "modified": 1,
+            "modified_names": [
+              "main"
+            ],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 36,
+              "classes": 0,
+              "functions": 16,
+              "loops": 10
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 35,
+              "classes": 0,
+              "functions": 16,
+              "loops": 10
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 1,
+            "classes": 0,
+            "functions": 0,
+            "loops": 0
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "timestamp": "2027-01-02T20:18:51+09:00",
+      "path": "scripts/change_analysis/pr_metadata.py",
+      "old_path": null,
+      "additions": 71,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 1,
+            "added_names": [
+              "resolve_pull_request"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 5,
+              "classes": 0,
+              "functions": 1,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 0,
+              "classes": 0,
+              "functions": 0,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 5,
+            "classes": 0,
+            "functions": 1,
+            "loops": 0
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "timestamp": "2027-01-02T20:18:51+09:00",
+      "path": "scripts/change_analysis/report.py",
+      "old_path": null,
+      "additions": 12,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 0,
+            "added_names": [],
+            "modified": 1,
+            "modified_names": [
+              "build_report"
+            ],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 6,
+              "classes": 0,
+              "functions": 1,
+              "loops": 12
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 5,
+              "classes": 0,
+              "functions": 1,
+              "loops": 11
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 1,
+            "classes": 0,
+            "functions": 0,
+            "loops": 1
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "timestamp": "2027-01-02T20:18:51+09:00",
+      "path": "scripts/generate_change_dashboard.py",
+      "old_path": null,
+      "additions": 4,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 0,
+            "added_names": [],
+            "modified": 1,
+            "modified_names": [
+              "generate"
+            ],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 1,
+              "classes": 0,
+              "functions": 3,
+              "loops": 3
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 1,
+              "classes": 0,
+              "functions": 3,
+              "loops": 3
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 0,
+            "classes": 0,
+            "functions": 0,
+            "loops": 0
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    },
+    {
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "timestamp": "2027-01-02T20:18:51+09:00",
+      "path": "tests/test_change_analysis_pr_metadata.py",
+      "old_path": null,
+      "additions": 75,
+      "deletions": 0,
+      "language": "python",
+      "status": "success",
+      "common": {
+        "definitions": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "PullRequestMetadataTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 5,
+            "added_names": [
+              "PullRequestMetadataTests.test_invalid_repository",
+              "PullRequestMetadataTests.test_merged_pull_request",
+              "PullRequestMetadataTests.test_missing_token",
+              "PullRequestMetadataTests.test_no_matching_pull_request",
+              "PullRequestMetadataTests.test_push_metadata_integration"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "structure": {
+          "after": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 1,
+              "classes": 1,
+              "functions": 5,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "before": {
+            "diagnostics": [],
+            "metrics": {
+              "branches": 0,
+              "classes": 0,
+              "functions": 0,
+              "loops": 0
+            },
+            "status": "success"
+          },
+          "delta": {
+            "branches": 1,
+            "classes": 1,
+            "functions": 5,
+            "loops": 0
+          },
+          "status": "success"
+        }
+      },
+      "language_specific": null
+    }
+  ],
+  "pull_requests": [
+    {
+      "event_id": "push:748955b0ebd861326b6e69a4aee72251fad55b6ae929c16ddd14287a7584a726",
+      "timestamp": "2026-12-31T15:54:12+09:00",
+      "status": "unobserved",
+      "number": null,
+      "title": null,
+      "source_branch": null,
+      "target_branch": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "labels": [],
+      "files_changed": 4,
+      "additions": 997,
+      "deletions": 0
+    },
+    {
+      "event_id": "push:b05c39ae8295cc86662253f6d31039cbcb6bc62ee5e06e72be3a406e74925f95",
+      "timestamp": "2026-12-31T18:12:05+09:00",
+      "status": "unobserved",
+      "number": null,
+      "title": null,
+      "source_branch": null,
+      "target_branch": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "labels": [],
+      "files_changed": 1,
+      "additions": 1,
+      "deletions": 0
+    },
+    {
+      "event_id": "push:d514a29917d9ddafc424c13d695d09ce8f6e249fc9b681116809cd777b4a8e27",
+      "timestamp": "2027-01-01T01:41:41+09:00",
+      "status": "unobserved",
+      "number": null,
+      "title": null,
+      "source_branch": null,
+      "target_branch": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "labels": [],
+      "files_changed": 7,
+      "additions": 165,
+      "deletions": 0
+    },
+    {
+      "event_id": "push:53e4f12ededaf8f105d333a755136d3a85b6fa387e193552618378e044a4901b",
+      "timestamp": "2027-01-01T03:05:48+09:00",
+      "status": "unobserved",
+      "number": null,
+      "title": null,
+      "source_branch": null,
+      "target_branch": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "labels": [],
+      "files_changed": 25,
+      "additions": 1411,
+      "deletions": 35
+    },
+    {
+      "event_id": "push:6b888a161504fd8c3a99673c499a433e255c2374fa83ddad1ecc86a15cf9b678",
+      "timestamp": "2027-01-01T03:17:46+09:00",
+      "status": "unobserved",
+      "number": null,
+      "title": null,
+      "source_branch": null,
+      "target_branch": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "labels": [],
+      "files_changed": 4,
+      "additions": 189,
+      "deletions": 0
+    },
+    {
+      "event_id": "push:f60ff662f0e02b6421588635c054cb181d6e628c00ccf745c11290dad6d1cdb9",
+      "timestamp": "2027-01-01T03:24:06+09:00",
+      "status": "unobserved",
+      "number": null,
+      "title": null,
+      "source_branch": null,
+      "target_branch": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "labels": [],
+      "files_changed": 3,
+      "additions": 100,
+      "deletions": 1
+    },
+    {
+      "event_id": "push:7b263456cc7a5a3c1bce4354c0cb2fbf62758c96b1df145b760f60dfab7240cc",
+      "timestamp": "2027-01-01T03:45:51+09:00",
+      "status": "unobserved",
+      "number": null,
+      "title": null,
+      "source_branch": null,
+      "target_branch": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "labels": [],
+      "files_changed": 2,
+      "additions": 228,
+      "deletions": 0
+    },
+    {
+      "event_id": "push:fe2a2e97dc0c9eeafe470df41600da94d20dc8ff641752141ad54c98d01780bb",
+      "timestamp": "2027-01-01T03:53:35+09:00",
+      "status": "unobserved",
+      "number": null,
+      "title": null,
+      "source_branch": null,
+      "target_branch": null,
+      "merged_at": null,
+      "merge_commit_sha": null,
+      "labels": [],
+      "files_changed": 2,
+      "additions": 61,
+      "deletions": 0
+    },
+    {
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "timestamp": "2027-01-02T20:18:51+09:00",
+      "status": "success",
+      "number": 23,
+      "title": "feat: associate change observations with merged pull requests",
+      "source_branch": "feature/change-analysis-pr-metadata",
+      "target_branch": "main",
+      "merged_at": "2027-01-02T11:18:52Z",
+      "merge_commit_sha": "53d543bfb292abcfebab046056dcdd1d08de4868",
+      "labels": [],
+      "files_changed": 6,
+      "additions": 169,
+      "deletions": 0
     }
   ]
 }

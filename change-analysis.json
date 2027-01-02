@@ -1,21 +1,21 @@
 {
   "aggregate": {
-    "additions": 3152,
+    "additions": 3321,
     "ast_changes": {
       "classes": {
-        "added": 17,
+        "added": 18,
         "modified": 2,
         "removed": 0
       },
       "functions": {
-        "added": 91,
-        "modified": 11,
+        "added": 97,
+        "modified": 13,
         "removed": 0
       }
     },
     "basis": "push",
     "deletions": 36,
-    "files_changed": 48,
+    "files_changed": 54,
     "language_metrics": {
       "asciidoc": {
         "added": 41,
@@ -25,25 +25,25 @@
         "removed": 0
       },
       "yaml": {
-        "added": 1,
+        "added": 3,
         "diagnostics": [],
-        "files_analyzed": 2,
+        "files_analyzed": 3,
         "modified": 1,
         "removed": 3
       }
     },
     "pull_request_event_count": 3,
-    "push_event_count": 8,
+    "push_event_count": 9,
     "python_ast": {
-      "ast_nodes": 20689,
-      "classes": 19,
-      "decision_points": 451,
-      "files_analyzed": 36,
-      "functions": 127,
-      "imports": 151,
+      "ast_nodes": 27467,
+      "classes": 20,
+      "decision_points": 644,
+      "files_analyzed": 41,
+      "functions": 153,
+      "imports": 192,
       "syntax_errors": 0
     },
-    "python_files_changed": 36
+    "python_files_changed": 41
   },
   "records": {
     "pull_request:0b030fb6502edd47354b08c91fb902ec91b11a8f85062ed1a34644a39d9a2faf": {
@@ -2292,6 +2292,466 @@
         }
       }
     },
+    "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 1,
+          "added_names": [
+            "PullRequestMetadataTests"
+          ],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 6,
+          "added_names": [
+            "PullRequestMetadataTests.test_invalid_repository",
+            "PullRequestMetadataTests.test_merged_pull_request",
+            "PullRequestMetadataTests.test_missing_token",
+            "PullRequestMetadataTests.test_no_matching_pull_request",
+            "PullRequestMetadataTests.test_push_metadata_integration",
+            "resolve_pull_request"
+          ],
+          "modified": 2,
+          "modified_names": [
+            "build_report",
+            "generate"
+          ],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "31c18a8e47f1c3e4867ace959b8bacbc9fafa779",
+      "commit_timestamp": "2027-01-02T20:18:51+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 169,
+        "binary_files": 0,
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 2,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": ".github/workflows/change-analysis.yml",
+            "renamed": false
+          },
+          {
+            "additions": 5,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/analyze_changes.py",
+            "renamed": false
+          },
+          {
+            "additions": 71,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/pr_metadata.py",
+            "renamed": false
+          },
+          {
+            "additions": 12,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/change_analysis/report.py",
+            "renamed": false
+          },
+          {
+            "additions": 4,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "scripts/generate_change_dashboard.py",
+            "renamed": false
+          },
+          {
+            "additions": 75,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "tests/test_change_analysis_pr_metadata.py",
+            "renamed": false
+          }
+        ],
+        "files_changed": 6,
+        "python_files_changed": 5
+      },
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "event_type": "push",
+      "head_sha": "53d543bfb292abcfebab046056dcdd1d08de4868",
+      "language_metrics": {
+        "yaml": {
+          "added": 2,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        }
+      },
+      "merge_commit_sha": null,
+      "pr_metadata": {
+        "pull_request": {
+          "labels": [],
+          "merge_commit_sha": "53d543bfb292abcfebab046056dcdd1d08de4868",
+          "merged_at": "2027-01-02T11:18:52Z",
+          "number": 23,
+          "source_branch": "feature/change-analysis-pr-metadata",
+          "target_branch": "main",
+          "title": "feat: associate change observations with merged pull requests"
+        },
+        "status": "success"
+      },
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 6778,
+        "changes": {
+          "classes": {
+            "added": 1,
+            "added_names": [
+              "PullRequestMetadataTests"
+            ],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 6,
+            "added_names": [
+              "PullRequestMetadataTests.test_invalid_repository",
+              "PullRequestMetadataTests.test_merged_pull_request",
+              "PullRequestMetadataTests.test_missing_token",
+              "PullRequestMetadataTests.test_no_matching_pull_request",
+              "PullRequestMetadataTests.test_push_metadata_integration",
+              "resolve_pull_request"
+            ],
+            "modified": 2,
+            "modified_names": [
+              "build_report",
+              "generate"
+            ],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 1,
+        "decision_points": 193,
+        "diagnostics": [],
+        "files_analyzed": 5,
+        "functions": 26,
+        "imports": 41,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "31c18a8e47f1c3e4867ace959b8bacbc9fafa779",
+        "comparison": "direct",
+        "head": "53d543bfb292abcfebab046056dcdd1d08de4868"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard",
+      "structural_observations": {
+        "scripts/analyze_changes.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "main"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 36,
+                  "classes": 0,
+                  "functions": 16,
+                  "loops": 10
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 35,
+                  "classes": 0,
+                  "functions": 16,
+                  "loops": 10
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 0,
+                "functions": 0,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/pr_metadata.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 1,
+                "added_names": [
+                  "resolve_pull_request"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 5,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 5,
+                "classes": 0,
+                "functions": 1,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/change_analysis/report.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "build_report"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 6,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 12
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 5,
+                  "classes": 0,
+                  "functions": 1,
+                  "loops": 11
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 0,
+                "functions": 0,
+                "loops": 1
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "scripts/generate_change_dashboard.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 0,
+                "added_names": [],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 0,
+                "added_names": [],
+                "modified": 1,
+                "modified_names": [
+                  "generate"
+                ],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 0,
+                  "functions": 3,
+                  "loops": 3
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 0,
+                  "functions": 3,
+                  "loops": 3
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 0,
+                "classes": 0,
+                "functions": 0,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        },
+        "tests/test_change_analysis_pr_metadata.py": {
+          "common": {
+            "definitions": {
+              "classes": {
+                "added": 1,
+                "added_names": [
+                  "PullRequestMetadataTests"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              },
+              "functions": {
+                "added": 5,
+                "added_names": [
+                  "PullRequestMetadataTests.test_invalid_repository",
+                  "PullRequestMetadataTests.test_merged_pull_request",
+                  "PullRequestMetadataTests.test_missing_token",
+                  "PullRequestMetadataTests.test_no_matching_pull_request",
+                  "PullRequestMetadataTests.test_push_metadata_integration"
+                ],
+                "modified": 0,
+                "modified_names": [],
+                "removed": 0,
+                "removed_names": []
+              }
+            },
+            "structure": {
+              "after": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 1,
+                  "classes": 1,
+                  "functions": 5,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "before": {
+                "diagnostics": [],
+                "metrics": {
+                  "branches": 0,
+                  "classes": 0,
+                  "functions": 0,
+                  "loops": 0
+                },
+                "status": "success"
+              },
+              "delta": {
+                "branches": 1,
+                "classes": 1,
+                "functions": 5,
+                "loops": 0
+              },
+              "status": "success"
+            }
+          },
+          "diagnostics": [],
+          "language": "python",
+          "language_specific": null,
+          "status": "success"
+        }
+      }
+    },
     "push:6b888a161504fd8c3a99673c499a433e255c2374fa83ddad1ecc86a15cf9b678": {
       "analysis_version": 2,
       "ast_changes": {
@@ -3553,6 +4013,12 @@
       "deletions": 0,
       "event_id": "push:fe2a2e97dc0c9eeafe470df41600da94d20dc8ff641752141ad54c98d01780bb",
       "timestamp": "2027-01-01T03:53:35+09:00"
+    },
+    {
+      "additions": 169,
+      "deletions": 0,
+      "event_id": "push:600e12ac092e1582c37ea70a21c539de2f383936ffd44b815fc1c5daa4347409",
+      "timestamp": "2027-01-02T20:18:51+09:00"
     }
   ]
 }
