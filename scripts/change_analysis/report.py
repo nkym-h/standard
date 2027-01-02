@@ -129,10 +129,22 @@ def build_report(data):
         )
     )
 
+
+    pull_requests = []
+    for record in data.get("records", {}).values():
+        if record.get("event_type") != "push":
+            continue
+        metadata = record.get("pr_metadata") or {}
+        pr = metadata.get("pull_request") or {}
+        diff = record.get("diff") or {}
+        pull_requests.append({"event_id": record.get("event_id"), "timestamp": record.get("commit_timestamp"), "status": metadata.get("status", "unobserved"), "number": pr.get("number"), "title": pr.get("title"), "source_branch": pr.get("source_branch"), "target_branch": pr.get("target_branch"), "merged_at": pr.get("merged_at"), "merge_commit_sha": pr.get("merge_commit_sha"), "labels": pr.get("labels", []), "files_changed": diff.get("files_changed", 0), "additions": diff.get("additions", 0), "deletions": diff.get("deletions", 0)})
+    pull_requests.sort(key=lambda item: (item["timestamp"] is None, item["timestamp"] or "", item["event_id"] or ""))
+
     return {
         "daily": dict(sorted(daily.items())),
         "monthly": dict(sorted(monthly.items())),
         "languages": dict(sorted(languages.items())),
         "structural": structural,
         "files": file_observations,
+        "pull_requests": pull_requests,
     }

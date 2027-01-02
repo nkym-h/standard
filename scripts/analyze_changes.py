@@ -649,6 +649,11 @@ def main(argv: list[str] | None = None) -> int:
         if not isinstance(payload, dict):
             raise ValueError("GitHub event payload must be a JSON object.")
         record = analyze_event(args.repo, args.event_name, payload)
+        if args.event_name == "push":
+            from scripts.change_analysis.pr_metadata import resolve_pull_request
+            repository_name = record.get("repository")
+            token = os.environ.get("GH_TOKEN")
+            record["pr_metadata"] = (resolve_pull_request(repository_name, record["head_sha"], token) if repository_name else {"status": "failed", "pull_request": None})
         if args.write:
             save_record(args.data_dir, record, args.repo)
         print(json.dumps(record, ensure_ascii=False, indent=2))

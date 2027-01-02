@@ -89,6 +89,8 @@ def generate(source, destination):
             classes.get("modified", "-"),
         ))
 
+    pr_rows = [(item["timestamp"] or "-", item["number"] if item["number"] is not None else "-", item["title"] or "-", item["source_branch"] or "-", item["target_branch"] or "-", item["status"], item["files_changed"], item["additions"], item["deletions"]) for item in report["pull_requests"]]
+
     page = (
         "<!doctype html><html lang='ja'><meta charset='utf-8'>"
         "<title>変更観測ダッシュボード</title>"
@@ -105,6 +107,8 @@ def generate(source, destination):
         + table(("言語", "項目", "増減"), language_structural_rows)
         + "<h2>解析状態</h2>"
         + table(("状態", "件数"), status_rows)
+        + "<h2>PR・マージ単位の観測値</h2>"
+        + table(("日時", "PR番号", "作業内容", "作業ブランチ", "マージ先", "取得状態", "変更ファイル", "追加行", "削除行"), pr_rows)
         + "<h2>Push・ファイル別観測値</h2>"
         + table(
             (
