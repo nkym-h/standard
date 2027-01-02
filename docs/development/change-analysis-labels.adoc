@@ -44,3 +44,7 @@ python3 scripts/sync_change_analysis_labels.py --repository OWNER/REPO --apply
 
 * 工程・段階・作業種別の集計値を合算しない。
 * 同一変更の環境間移送に関する重複排除は別途設計する。
+
+== ラベル分類の動作検証
+
+PRに工程・作業種別ラベルを設定し、マージ後の変更観測レポートで分類結果を確認する。
