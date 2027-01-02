@@ -1,6 +1,6 @@
 {
   "aggregate": {
-    "additions": 3555,
+    "additions": 3559,
     "ast_changes": {
       "classes": {
         "added": 20,
@@ -15,12 +15,12 @@
     },
     "basis": "push",
     "deletions": 37,
-    "files_changed": 63,
+    "files_changed": 64,
     "language_metrics": {
       "asciidoc": {
-        "added": 48,
+        "added": 49,
         "diagnostics": [],
-        "files_analyzed": 7,
+        "files_analyzed": 8,
         "modified": 0,
         "removed": 0
       },
@@ -47,7 +47,7 @@
       }
     },
     "pull_request_event_count": 3,
-    "push_event_count": 11,
+    "push_event_count": 12,
     "python_ast": {
       "ast_nodes": 30363,
       "classes": 22,
@@ -4264,6 +4264,113 @@
       "ref": "refs/heads/main",
       "repository": "nkym-h/standard"
     },
+    "push:df63fe388f1c6d817c7400d8fda3a2a28f1890bc333ef2cfe0c2a00f3bade1b8": {
+      "analysis_version": 2,
+      "ast_changes": {
+        "classes": {
+          "added": 0,
+          "added_names": [],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        },
+        "functions": {
+          "added": 0,
+          "added_names": [],
+          "modified": 0,
+          "modified_names": [],
+          "removed": 0,
+          "removed_names": []
+        }
+      },
+      "base_sha": "7f45bb70f968a7d03f2dc87ebcbd2810f386354c",
+      "commit_timestamp": "2027-01-03T01:33:16+09:00",
+      "comparison": "direct",
+      "diff": {
+        "additions": 4,
+        "binary_files": 0,
+        "deletions": 0,
+        "files": [
+          {
+            "additions": 4,
+            "binary": false,
+            "deletions": 0,
+            "old_path": null,
+            "path": "docs/development/change-analysis-labels.adoc",
+            "renamed": false
+          }
+        ],
+        "files_changed": 1,
+        "python_files_changed": 0
+      },
+      "event_id": "push:df63fe388f1c6d817c7400d8fda3a2a28f1890bc333ef2cfe0c2a00f3bade1b8",
+      "event_type": "push",
+      "head_sha": "aa3cc70745a5575b80db6942e65f01e778609844",
+      "language_metrics": {
+        "asciidoc": {
+          "added": 1,
+          "diagnostics": [],
+          "files_analyzed": 1,
+          "modified": 0,
+          "parse_errors": 0,
+          "removed": 0
+        }
+      },
+      "merge_commit_sha": null,
+      "pr_metadata": {
+        "pull_request": {
+          "labels": [
+            "phase:implementation",
+            "type:feature"
+          ],
+          "merge_commit_sha": "aa3cc70745a5575b80db6942e65f01e778609844",
+          "merged_at": "2027-01-02T16:33:17Z",
+          "number": 26,
+          "source_branch": "test/change-analysis-phase-label",
+          "target_branch": "main",
+          "title": "test: verify phase and work type label aggregation"
+        },
+        "status": "success"
+      },
+      "pull_request_number": null,
+      "python_ast": {
+        "ast_nodes": 0,
+        "changes": {
+          "classes": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          },
+          "functions": {
+            "added": 0,
+            "added_names": [],
+            "modified": 0,
+            "modified_names": [],
+            "removed": 0,
+            "removed_names": []
+          }
+        },
+        "classes": 0,
+        "decision_points": 0,
+        "diagnostics": [],
+        "files_analyzed": 0,
+        "functions": 0,
+        "imports": 0,
+        "syntax_errors": 0
+      },
+      "range": {
+        "base": "7f45bb70f968a7d03f2dc87ebcbd2810f386354c",
+        "comparison": "direct",
+        "head": "aa3cc70745a5575b80db6942e65f01e778609844"
+      },
+      "ref": "refs/heads/main",
+      "repository": "nkym-h/standard",
+      "structural_observations": {}
+    },
     "push:f60ff662f0e02b6421588635c054cb181d6e628c00ccf745c11290dad6d1cdb9": {
       "analysis_version": 2,
       "ast_changes": {
@@ -4722,6 +4829,12 @@
       "deletions": 0,
       "event_id": "push:96276fd62d0bf0e60ebd2e393fca3a9ea22ceeb8b5d19e928d63992cc30da1b8",
       "timestamp": "2027-01-03T01:24:18+09:00"
+    },
+    {
+      "additions": 4,
+      "deletions": 0,
+      "event_id": "push:df63fe388f1c6d817c7400d8fda3a2a28f1890bc333ef2cfe0c2a00f3bade1b8",
+      "timestamp": "2027-01-03T01:33:16+09:00"
     }
   ]
 }

@@ -16,8 +16,8 @@
       "deletions": 0
     },
     "2027-01-03": {
-      "events": 2,
-      "additions": 234,
+      "events": 3,
+      "additions": 238,
       "deletions": 1
     }
   },
@@ -28,15 +28,15 @@
       "deletions": 0
     },
     "2027-01": {
-      "events": 9,
-      "additions": 2557,
+      "events": 10,
+      "additions": 2561,
       "deletions": 37
     }
   },
   "languages": {
     "asciidoc": {
-      "files_analyzed": 7,
-      "added": 48,
+      "files_analyzed": 8,
+      "added": 49,
       "removed": 0,
       "modified": 0
     },
@@ -2963,6 +2963,18 @@
         }
       },
       "language_specific": null
+    },
+    {
+      "event_id": "push:df63fe388f1c6d817c7400d8fda3a2a28f1890bc333ef2cfe0c2a00f3bade1b8",
+      "timestamp": "2027-01-03T01:33:16+09:00",
+      "path": "docs/development/change-analysis-labels.adoc",
+      "old_path": null,
+      "additions": 4,
+      "deletions": 0,
+      "language": "asciidoc",
+      "status": "unobserved",
+      "common": null,
+      "language_specific": null
     }
   ],
   "pull_requests": [
@@ -3163,9 +3175,36 @@
       "files_changed": 5,
       "additions": 169,
       "deletions": 0
+    },
+    {
+      "event_id": "push:df63fe388f1c6d817c7400d8fda3a2a28f1890bc333ef2cfe0c2a00f3bade1b8",
+      "timestamp": "2027-01-03T01:33:16+09:00",
+      "status": "success",
+      "number": 26,
+      "title": "test: verify phase and work type label aggregation",
+      "source_branch": "test/change-analysis-phase-label",
+      "target_branch": "main",
+      "merged_at": "2027-01-02T16:33:17Z",
+      "merge_commit_sha": "aa3cc70745a5575b80db6942e65f01e778609844",
+      "labels": [
+        "phase:implementation",
+        "type:feature"
+      ],
+      "development_phase": "implementation",
+      "work_type": "feature",
+      "release_stage": "production",
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 0
     }
   ],
   "development_phases": {
+    "implementation": {
+      "events": 1,
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 0
+    },
     "unclassified": {
       "events": 11,
       "files_changed": 63,
@@ -3175,9 +3214,9 @@
   },
   "release_stages": {
     "production": {
-      "events": 3,
-      "files_changed": 15,
-      "additions": 403,
+      "events": 4,
+      "files_changed": 16,
+      "additions": 407,
       "deletions": 1
     },
     "unclassified": {
@@ -3188,6 +3227,12 @@
     }
   },
   "work_types": {
+    "feature": {
+      "events": 1,
+      "files_changed": 1,
+      "additions": 4,
+      "deletions": 0
+    },
     "unclassified": {
       "events": 11,
       "files_changed": 63,
